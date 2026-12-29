@@ -1,3 +1,4 @@
+import { workspace, runTwin } from "./twin.js";
 import { pending, queue, remove } from "./queue.js";
 import {
   S,
@@ -91,7 +92,10 @@ function shell() {
       .map((k) => item(k))
       .join("") +
     '</nav><div class="railfoot">' +
-    label(window.counterBriefPost ? "Browser demo" : "Field workspace", "layers") +
+    label(
+      window.counterBriefPost ? "Browser demo" : "Field workspace",
+      "layers",
+    ) +
     "<small>Billing through July 2026</small></div>";
   $("#dock").innerHTML =
     entries
@@ -147,7 +151,9 @@ async function sync() {
 }
 function render() {
   shell();
-  $("#page").innerHTML = '<div id="sync"></div>' + pages[S.page]();
+  $("#page").innerHTML =
+    '<div id="sync"></div>' +
+    (S.page === "Beat" && S.twin ? workspace() : pages[S.page]());
   status();
   document.title = nav[S.page][1] + " · CounterBrief";
 }
@@ -157,6 +163,7 @@ function close() {
 }
 async function navigate(name) {
   close();
+  S.twin = null;
   S.page = name;
   S.zoom = 1;
   window.scrollTo(0, 0);
@@ -277,6 +284,42 @@ async function act(a, k) {
   const d = S.preview || S.data,
     c = d.cfg;
   switch (a) {
+    case "openTwin": {
+      const values = $("#controls")
+        ? Object.fromEntries(new FormData($("#controls")))
+        : {};
+      const weights = { ...c.weights };
+      for (const key of Object.keys(weights))
+        if ("w_" + key in values) weights[key] = +values["w_" + key];
+      const cfg = { ...c, ...values, weights };
+      delete cfg.instruction;
+      await runTwin(cfg);
+      close();
+      S.page = "Beat";
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    case "backTwin":
+      return navigate("Beat");
+    case "pickTwin":
+      S.twin.index = +k;
+      render();
+      if (innerWidth < 800) $("#riskCard").scrollIntoView({ block: "start" });
+      return;
+    case "autoTwin":
+      return simulate({ ...S.twin.cfg, method: "Auto" });
+    case "useTwin": {
+      const choice = S.twin.data.choices[S.twin.index];
+      return simulate({
+        ...S.twin.cfg,
+        method: choice.method,
+        limit: choice.limit,
+      });
+    }
+    case "clearTwin":
+    case "defaultTwin":
+      return stress(a === "clearTwin" ? { delay: 0, extra: 0, absent: 0 } : {});
     case "sync":
       return sync();
     case "reload":
@@ -391,10 +434,17 @@ async function act(a, k) {
     }
   }
 }
+async function stress(values) {
+  await runTwin(S.twin.cfg, values, S.twin.index);
+  render();
+  $("#riskCard").scrollIntoView({ block: "start" });
+}
 async function handle(form) {
   const values = Object.fromEntries(new FormData(form)),
     v = S.draft;
   switch (form.getAttribute("id")) {
+    case "stress":
+      return stress(values);
     case "global":
       S.query = values.search;
       S.filter = "All";

@@ -97,9 +97,9 @@ export function beat() {
     top(
       "Beat planner",
       "Explore a different beat before changing your day.",
-      btn("urgentSearch", "Add urgent visit", "", "outline", "plus"),
+      `<div class="actions">${btn("openTwin", "Day simulator", "", "primary", "flask-conical")}${btn("urgentSearch", "Add urgent visit", "", "outline", "plus")}</div>`,
     ) +
-    `<form id="controls" class="card"><div class="fields"><label>Starting outlet<select name="start">${options(choices, c.start)}</select></label><label>Minutes available<input type="number" name="budget" min="0" max="1440" required value="${c.budget}"></label><label>Strategy<select name="method">${options({ Nearest: "Nearest neighbour", Greedy: "Greedy priority", Beam: "Beam search" }, c.method)}</select></label></div>
+    `<form id="controls" class="card"><div class="fields"><label>Starting outlet<select name="start">${options(choices, c.start)}</select></label><label>Minutes available<input type="number" name="budget" min="0" max="1440" required value="${c.budget}"></label><label>Strategy<select name="method">${options({ Nearest: "Nearest neighbour", Greedy: "Greedy priority", Beam: "Beam search", Auto: "Auto optimize" }, c.method)}</select></label></div>
  <div class="actions">${[60, 90, 120, 240].map((x) => btn("budget", x < 120 ? x + " min" : x / 60 + " hr", x, c.budget === x ? "selected" : "soft")).join("")}${btn("custom", "Custom", "", "plain")}<button class="primary">Preview beat</button></div>
  <details><summary>Visit time, speed, stops & priority weights</summary><div class="fields">${[
    ["service", "Visit minutes", 180],
@@ -121,6 +121,7 @@ export function beat() {
    )}</div><p>Weights are point caps. Risk is currently ${d.active ? "enabled" : "excluded by validation"}. Reported history carries half the visit-gap weight.</p></details>
  <details><summary>Counter Copilot · plan with a short instruction</summary><label>Local rules · use a code or time<input name="instruction" placeholder="Pin OA0812 for 90 min"></label><button class="outline">Preview instruction</button></details>
  ${c.pins.length || c.skip.length ? `<div class="actions">${c.pins.map((k) => btn("pin", "Unpin " + k, k, "soft")).join("")}${c.skip.map((k) => btn("undoSkip", "Restore " + k, k, "plain")).join("")}</div>` : ""}</form>
+ ${d.selected ? `<p class="callout">Auto selected ${h(d.selected)} · ${d.comparisons.map((x) => x.method + " " + x.points + " pts").join(" · ")}. Highest priority wins, then shortest time.</p>` : ""}
  ${S.preview ? routeDiff(S.data, d) : d.conflict ? `<p class="warn">Your pins require ${d.conflict} minutes.</p>` : ""}
  <div class="columns reverse"><section class="card"><div class="row"><h2>${S.preview ? "Proposed" : "Current"} route</h2><b>${d.route.length} stops</b></div>
  ${timeline(d)}</section><div class="stack"><section class="card sticky"><h2>${d.total} / ${c.budget} min</h2><p>${d.travel} min travel · ${d.route.length * c.service} min visiting · ${d.points} pts</p>${map(d)}<p>Outward estimate at ${c.speed} km/h. No return leg, road routing or traffic.</p>${btn("nav", "Pin or exclude outlets", "Outlets", "link", "store")}</section></div></div>`
