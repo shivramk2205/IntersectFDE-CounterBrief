@@ -1,6 +1,7 @@
 import { filament, spark } from "./visuals.js";
 import {
   points,
+  mon,
   S,
   h,
   icon,
@@ -37,6 +38,10 @@ export function today() {
   const focused = d.route.indexOf(k);
   const question = S.question || 0;
   const n = d.route.length + completed;
+  const used = Math.min(100, (100 * d.total) / Math.max(d.cfg.budget, 1));
+  const budgetDial = `<div class="budgetDial" aria-label="${d.total} minutes planned of ${d.cfg.budget}">
+    <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100" stroke-dasharray="${used} 100"/></svg>
+    <strong>${d.total}<small>min</small></strong></div>`;
   const summary = (symbol, name, value) =>
     `<div class="dayMetric"><i>${icon(symbol, 19)}</i>${metric(name, value)}</div>`;
 
@@ -72,7 +77,7 @@ ${btn("question", question === o.brief.prompts.length - 1 ? "First question" : "
      : ""
  }
  <section class="card"><div class="row"><h2>Needs attention</h2>${btn("nav", "All tasks", "Tasks", "link")}</div>${list.slice(0, 3).map(taskCard).join("") || empty("All caught up", "No overdue or due commitments today.")}</section></div>
- <div class="stack"><section class="card dayRoute"><div class="row"><h2>Today’s route</h2>${btn("nav", "Edit beat", "Beat", "link", "route")}</div><p>${d.total} min estimated · ${d.travel} min travel · outward only</p>${map(d)}<div class="stopHeader">Choose a stop for Copilot</div>${d.route.map((k, i) => `<button class="focusRow" data-a="focusStop" data-k="${k}" aria-pressed="${i === focused}"><span class="num">${i + 1}</span><strong>${h(d.area[k].name)}</strong><small>${d.legs[i]} km</small>${icon("arrow-right", 15)}</button>`).join("")}<div class="simEntry">${btn("openTwin", "Stress-test route", "", "soft", "flask-conical")}</div></section></div></div>
+ <div class="stack"><section class="card dayRoute"><div class="routeHeading">${budgetDial}<div><h2>Today’s route</h2><p>${d.travel} min travel · ${Math.max(0,d.cfg.budget-d.total)} min spare</p></div>${btn("nav", "Edit beat", "Beat", "link", "route")}</div>${map(d)}<div class="stopHeader">Choose a stop for Copilot</div>${d.route.map((k, i) => `<button class="focusRow" data-a="focusStop" data-k="${k}" aria-pressed="${i === focused}"><span class="num">${i + 1}</span><strong>${h(d.area[k].name)}</strong><small>${d.legs[i]} km</small>${icon("arrow-right", 15)}</button>`).join("")}<div class="simEntry">${btn("openTwin", "Stress-test route", "", "soft", "flask-conical")}</div></section></div></div>
  <div class="actions card quick">${btn("nav", "Find an outlet", "Outlets", "plain", "search")}${btn("unplanned", "Record unplanned visit", "", "plain", "plus")}${btn("capture", "Capture a follow-up", "", "plain", "list-checks")}</div>`
   );
 }
@@ -141,7 +146,7 @@ export function beat() {
  ${d.selected ? `<p class="callout">Auto selected ${h(d.selected)} · ${d.comparisons.map((x) => x.method + " " + x.points + " pts").join(" · ")}. Highest priority wins, then shortest time.</p>` : ""}
  ${S.preview ? routeDiff(S.data, d) : d.conflict ? `<p class="warn">Your pins require ${d.conflict} minutes.</p>` : ""}
  <div class="columns reverse"><section class="card"><div class="row"><h2>${S.preview ? "Proposed" : "Current"} route</h2><b>${d.route.length} stops</b></div>
- ${timeline(d)}</section><div class="stack"><section class="card sticky"><h2>${d.total} / ${c.budget} min</h2><p>${d.travel} min travel · ${d.route.length * c.service} min visiting · ${d.points} pts</p>${map(d)}<p>Outward estimate at ${c.speed} km/h. No return leg, road routing or traffic.</p>${btn("nav", "Pin or exclude outlets", "Outlets", "link", "store")}</section></div></div>`
+ ${timeline(d)}</section><div class="stack"><section class="card sticky"><h2>${d.total} / ${c.budget} min</h2><p><span class="journeyTime">${d.travel} min travel</span> · <span class="visitTime">${d.route.length * c.service} min visiting</span> · ${d.points} pts</p><div class="allocation" aria-hidden="true"><i style="width:${100*d.travel/c.budget}%"></i><i style="width:${100*d.route.length*c.service/c.budget}%"></i></div>${map(d)}<p>Outward estimate at ${c.speed} km/h. No return leg, road routing or traffic.</p>${btn("nav", "Pin or exclude outlets", "Outlets", "link", "store")}</section></div></div>`
   );
 }
 export function inbox() {
@@ -185,6 +190,17 @@ export function directory() {
     `<div class="card"><input id="query" type="search" placeholder="Outlet name or code" aria-label="Search outlets" value="${h(S.query)}"><div class="actions">${["All", "Pinned", "Open tasks", "Shared", "Manual only"].map((k) => btn("filter", k, k, S.filter === k ? "selected" : "soft")).join("")}</div></div><div id="results" class="tiles">${results()}</div>`
   );
 }
+function unitTrend(o) {
+  const months = S.data.months;
+  const values = months.map((m) => o.bills[m]?.[0]);
+  const max = Math.max(1, ...values.map((v) => Math.abs(v ?? 0)));
+  const bars = values.map((v, i) => {
+    const title = mon(months[i]) + " · " + (v == null ? "No record" : v + " units");
+    return `<span title="${h(title)}"><i style="height:${Math.abs(v ?? 0) / max * 100}%"></i>${v ?? "–"}</span>`;
+  });
+  return `<div class="unitTrend"><small>Units<br>${mon(months[0])}–${mon(months.at(-1))}</small>${bars.join("")}</div>`;
+}
+
 export function results() {
   const d = S.preview || S.data;
   return (
@@ -205,7 +221,7 @@ export function results() {
       .sort((a, b) => a[1].name.localeCompare(b[1].name))
       .map(
         ([k, o]) =>
-          `<section class="card"><small>${k} · ${h(o.status)}${o.completed ? " · Visited today" : ""}</small><h3>${h(o.name)}</h3><p>${o.kind} · ${o.candidates.length ? "Check identity" : o.xy ? points(o) + " pts" : "Manual only"}</p><div class="actions">${btn("brief", "Brief", k, "outline", "book-open")}${btn("visit", "Start visit", k, "primary")}${o.xy && !o.completed ? btn("pin", d.cfg.pins.includes(k) ? "Unpin" : "Pin", k, "soft", "pin") + btn(d.cfg.skip.includes(k) ? "undoSkip" : "skip", d.cfg.skip.includes(k) ? "Restore" : "Exclude", k, "plain") : ""}</div></section>`,
+          `<section class="card"><small>${k} · ${h(o.status)}${o.completed ? " · Visited today" : ""}</small><h3>${h(o.name)}</h3><p>${o.kind} · ${o.candidates.length ? "Check identity" : o.xy ? points(o) + " pts" : "Manual only"}</p>${unitTrend(o)}<div class="actions">${btn("brief", "Brief", k, "outline", "book-open")}${btn("visit", "Start visit", k, "primary")}${o.xy && !o.completed ? btn("pin", d.cfg.pins.includes(k) ? "Unpin" : "Pin", k, "soft", "pin") + btn(d.cfg.skip.includes(k) ? "undoSkip" : "skip", d.cfg.skip.includes(k) ? "Restore" : "Exclude", k, "plain") : ""}</div></section>`,
       )
       .join("") ||
     empty("No matching outlets", "Try a shorter name or a different filter.")

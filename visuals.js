@@ -24,9 +24,9 @@ export function trialPlot(r, n) {
   const finished = Math.round((r.ontime * n) / 100),
     met = Math.round((r.success * n) / 100);
   const bands = [
-    ["Every owner met", met, "#007e70"],
-    ["On time, missed owner", finished - met, "#8187dd"],
-    ["Over time", n - finished, "#dc8541"],
+    ["Every owner met", met, "#53ebc3"],
+    ["On time, missed owner", finished - met, "#a194ff"],
+    ["Over time", n - finished, "#ffa965"],
   ];
   let offset = 0;
   const dots = bands

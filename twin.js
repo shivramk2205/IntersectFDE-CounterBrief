@@ -12,9 +12,9 @@ function plot(routes, selected, budget) {
     154 - (130 * r.points) / max,
   ]);
   return `<svg viewBox="0 0 400 191" class="pareto" role="img" aria-label="Sampled Pareto frontier. Select a route below.">
- ${[0, 0.5, 1].map((q) => `<path d="M42 ${154 - 130 * q}h328" stroke="#dfe7ec" stroke-dasharray="4 4"/><text x="34" y="${158 - 130 * q}" text-anchor="end">${fmt(max * q)}</text><text x="${42 + 328 * q}" y="176" text-anchor="middle">${fmt(budget * q)}m</text>`).join("")}
- <polyline points="${coords.map((c) => c.join(",")).join(" ")}" stroke="#078579" stroke-width="2.5" fill="none"/>
- ${coords.map(([x, y], i) => `<g data-a="pickTwin" data-k="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="12" fill="${i === selected ? "#a3efde" : "transparent"}"/><circle cx="${x}" cy="${y}" r="6" stroke="white" stroke-width="2" fill="${i === selected ? "#102a43" : "#078579"}"/><title>${routes[i].total} min · ${routes[i].points} points</title></g>`).join("")}</svg>`;
+ ${[0, 0.5, 1].map((q) => `<path d="M42 ${154 - 130 * q}h328" stroke="#3c5067" stroke-dasharray="4 4"/><text x="34" y="${158 - 130 * q}" text-anchor="end">${fmt(max * q)}</text><text x="${42 + 328 * q}" y="176" text-anchor="middle">${fmt(budget * q)}m</text>`).join("")}
+ <polyline points="${coords.map((c) => c.join(",")).join(" ")}" stroke="#60edce" stroke-width="2.5" fill="none"/>
+ ${coords.map(([x, y], i) => `<g data-a="pickTwin" data-k="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="12" fill="${i === selected ? "#a3efde" : "transparent"}"/><circle cx="${x}" cy="${y}" r="6" stroke="white" stroke-width="2" fill="${i === selected ? "#102a43" : "#60edce"}"/><title>${routes[i].total} min · ${routes[i].points} points</title></g>`).join("")}</svg>`;
 }
 
 export function workspace() {
