@@ -54,6 +54,7 @@ export function lab() {
     top(
       "Intelligence Lab",
       "Reproducible comparisons · source evidence · reliability",
+      btn("openTwin", "Day simulator", "", "primary", "flask-conical"),
     ) +
     `<section class="card block">${label("01 / Route strategies", "route")}<div class="row"><h2>${S.data.bdms[S.bdm][1]} · ${q} minutes</h2><form class="actions" id="labform"><input aria-label="Benchmark minutes" type="number" min="1" max="1440" name="budget" value="${q}" required><button class="primary">Rerun</button></form></div>
  <p>Same eligible outlets, default territory origin, 15 min visits and 20 km/h. Uses current weights and excludes today’s completed outlets. No pins, no return.</p>

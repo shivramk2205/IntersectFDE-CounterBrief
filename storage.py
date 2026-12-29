@@ -49,6 +49,7 @@ def init():
         CREATE TABLE IF NOT EXISTS capture(visit INTEGER PRIMARY KEY REFERENCES visits(id),request TEXT UNIQUE,started TEXT,
             note TEXT,elapsed INTEGER,confirmed TEXT REFERENCES outlets);
         CREATE TABLE IF NOT EXISTS beats(bdm TEXT REFERENCES bdms,day TEXT,cfg TEXT,route TEXT,PRIMARY KEY(bdm,day));
+        CREATE INDEX IF NOT EXISTS ix_town ON outlets(town,code);
         CREATE INDEX IF NOT EXISTS ix_visit ON visits(code,stamp);
         CREATE INDEX IF NOT EXISTS ix_due ON tasks(done,due);
         CREATE INDEX IF NOT EXISTS ix_legacy ON legacy(code,day);
@@ -163,10 +164,19 @@ def save(db, p, area):
 
 
 def load(db, territory, today, weights=WEIGHTS):
+    codes = (
+        (
+            r[0]
+            for r in db.execute(
+                "SELECT code FROM outlets WHERE town=? ORDER BY code", (territory,)
+            )
+        )
+        if territory
+        else shops
+    )
     area = {
-        k: dict(o, visits=[], tasks=[], risk=predictions.get(k), today=today)
-        for k, o in shops.items()
-        if not territory or o["town"] == territory
+        k: dict(shops[k], visits=[], tasks=[], risk=predictions.get(k), today=today)
+        for k in codes
     }
     for r in db.execute(
         "SELECT tasks.*,code,bdm,stamp FROM tasks JOIN visits ON visits.id=visit ORDER BY due"

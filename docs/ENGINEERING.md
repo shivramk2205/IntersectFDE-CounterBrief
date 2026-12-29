@@ -134,3 +134,35 @@ Deliberate omissions include authentication, GPS or OTP proof, QR, voice, paymen
 | Convert a note into a dated action | English pattern matches and visit date → suggested action, person and date → editable review | Requested units never create an order. Ambiguous dates need review. No arbitrary text is executed. | copilot.py · draft. visit.js · review. storage.py · save |
 | Recover a failed write | Confirmed form and UUID → IndexedDB queue → retried transaction | A retry cannot create the same request twice. Device storage and a later connection are necessary. | queue.js · queue, pending, remove. app.js · sync. storage.py · save |
 | Inspect operational coverage | Distinct IDs, positive billing, reported history and new visits → territory and type aggregates | Managers can inspect supporting rows. Counts do not establish visit quality or misconduct. | analytics.js · insights. app.js · source. app.py · api |
+
+## Day simulator
+
+The live browser and HTTP service both call `app.api("/twin", ...)`. The endpoint reads the current territory and applies the draft controls and weights in memory. Its response contains the compared routes, frontier, scenarios, timeline and execution measurements. It never records a visit, changes a commitment or accepts a beat. The route-level digital twin has no real-time telemetry. It models an outward itinerary using the same Haversine distances, speed, per-stop service duration and constraints as the planner.
+
+### Choosing and comparing routes
+
+`routing.portfolio` compares the final feasible candidates from all three strategies. The key is descending priority, ascending whole minutes, ascending displayed travel and finally route codes for deterministic ties. Auto is an opt-in portfolio search. It spends the compute time for all methods, without training a selector or claiming an exact optimum. The original greedy default remains available for reproducing the walkthrough.
+
+`routing.solve` records each strategy’s winning partial route after mandatory pins and at each additional stop. At most 15 non-empty candidates are sampled under the five-stop cap. `intelligence.frontier` orders candidates by increasing minutes and decreasing points within a minute. A route survives only if it improves on the best score seen so far. Equal pairs collapse to a representative. This takes O(n log n) time and O(n) extra space for n samples. The axes use planned whole minutes and priority. Risk is displayed separately. Routes outside this sampled frontier may still be preferable under a different objective.
+
+`twin.js` provides chart and keyboard-accessible button selection. Previewing a frontier point sets the method and stop cap that reproduce it. Accepting the preview uses the normal planner transaction. Preview Auto instead retains the original cap and enables portfolio selection for later replanning. The preview is recomputed against current data, so intervening visits can change the result.
+
+### Stress assumptions
+
+`intelligence.scenario` resets a local random generator to 2205 for each route. Common draws by stop position help compare alternatives. For each of 1,000 trials it samples one uniform day-wide travel uplift from zero to the selected percentage. At each stop, independent draws determine owner availability and uniform extra service minutes. An unavailable owner consumes the smaller of three minutes and the configured service time. The simulation continues through all planned stops even after overtime. The maximum-delay timeline assumes everyone is present.
+
+The finish percentage counts routes ending within the budget. The all-owner percentage counts trials in which every conversation finished within budget. Expected visits is the mean number of such conversations per trial. Shorter service when an owner is absent can improve the time metric while reducing actual contact. The displayed 90th percentile rounds up the 900th sorted duration. The suggested alternative maximizes priority among frontier candidates whose 90th percentile fits. Unavailable owners, travel delays and overruns are adjustable assumptions. A production version would compare them with timestamped field observations, model different outlets and validate the distributions prospectively.
+
+### Execution measurements
+
+`storage.init` adds the covering index `ix_town(town, code)` idempotently. `storage.load` retrieves territory codes in SQLite before constructing Python records. The manager’s all-territory view retains all codes. `intelligence.profile` compares SQL filtering against a full ordered code and town read followed by Python filtering, checks equality and reports the actual SQLite query plan. This deliberately executes both paths in the simulator only. Rows shown count the records returned to Python. The counters for the bounded distance cache cover the route comparison interval and may include concurrent requests. Timings use a monotonic performance clock. They are sensitive to cache state, runtime and device. The display makes no guaranteed speedup claim.
+
+### Clean snapshot results
+
+| Budget | Auto chooses Greedy | Auto chooses Beam | Total points | Budget violations |
+|---|---:|---:|---:|---:|
+| 60 min | 7 | 5 | 908.9 | 0 |
+| 90 min | 6 | 6 | 1,312.0 | 0 |
+| 120 min | 4 | 8 | 1,603.1 | 0 |
+
+Each row uses all 12 territories with the initial controls, no visits or pins and the same weights. Nearest won none of these comparisons. These are internal priority totals. The existing 108-run benchmark continues to report the underlying three strategies separately.

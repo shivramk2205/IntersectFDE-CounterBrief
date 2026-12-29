@@ -34,7 +34,19 @@ Open Why this stop, and the score breaks down. A promise that's due gets priorit
 
 The four stops take eighty minutes, including about twenty minutes of travel. That's an estimate from straight-line distances. Live traffic was deliberately left out because the data doesn't support it.
 
-## 1:41 · The cost of a pin
+## 1:41 · Stress-testing the route
+
+Prakash has ninety minutes. Before he commits to a route, let's test it in the digital twin.
+
+Auto compares three planners. Beam search scores highest here, with four stops in seventy-seven minutes.
+
+But add delays, and only about fifty-seven percent of a thousand simulated days finish on time. These are adjustable assumptions.
+
+Each dot on the Pareto frontier trades time for priority. Pick a shorter route and watch the buffer grow.
+
+Under execution details, you can inspect the database index and the distance cache. Nothing changes the day's plan until Prakash accepts it.
+
+## 2:22 · The cost of a pin
 
 But Prakash knows something the planner doesn't. The branch owner can meet him today. Let's pin that shop.
 
@@ -44,7 +56,7 @@ The score falls from 107.1 to 96.9. Those are priority points, not rupees.
 
 That's why the preview matters. Prakash can see exactly what he's giving up, then accept the change while the owner is available.
 
-## 2:16 · Two shops at one location
+## 2:57 · Two shops at one location
 
 Back at the branch, the brief turns the billing change into a question. The rep can check the evidence behind it.
 
@@ -54,7 +66,7 @@ Even a perfect GPS reading couldn't tell us which counter Prakash is standing at
 
 CounterBrief keeps each shop's history under its own outlet code. Prakash checks the branch details, then confirms the code ending in eight one two.
 
-## 2:51 · From notes to a promise
+## 3:32 · From notes to a promise
 
 Five questions guide the conversation. Prakash wants to understand demand and margin.
 
@@ -68,7 +80,7 @@ The local parser picks out five units and drafts a follow-up.
 
 Prakash checks the wording, the person responsible, and the date before he saves.
 
-## 3:26 · Following up and comparing routes
+## 4:07 · Following up and comparing routes
 
 The plan now adjusts to the time left. And here's Friday's call in Follow-ups.
 
@@ -78,7 +90,7 @@ How do we know the planner helps? In the Intelligence Lab, compare the same nine
 
 Greedy fits four, but captures more priority. Beam search keeps several routes open and edges ahead here. Across all twelve territories, greedy wins overall.
 
-## 4:00 · Testing the model and checking the data
+## 4:41 · Testing the model and checking the data
 
 There's another useful result. On July data, both logistic regression and XGBoost found nineteen billing lapses in their top twenty.
 
@@ -88,7 +100,7 @@ In Insights, a manager can see coverage and outstanding commitments. But even a 
 
 Grouping the raw town names revealed sixteen more under the abbreviation Mdu. A regression test now protects the full count of sixty-seven.
 
-## 4:42 · Try it yourself
+## 5:23 · Try it yourself
 
 That's CounterBrief. One billing clue becomes a better question, a deliberate change of route, and a promise someone can follow up.
 

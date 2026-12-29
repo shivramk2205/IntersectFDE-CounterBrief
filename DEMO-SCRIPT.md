@@ -1,4 +1,4 @@
-# CounterBrief · five-minute voice script
+# CounterBrief · extended voice script · 5:41
 
 Use the desktop layout and the [rehearsal checklist](DEMO-CHECKLIST.md). Speak only the blockquotes. The action lines are cues. The [recorded demo](media/CounterBrief.mp4) follows this sequence with a separate [synthetic narration transcript](media/NARRATION.md). This version is for a personal presentation. Use a clean demonstration database.
 
@@ -14,25 +14,31 @@ Use the desktop layout and the [rehearsal checklist](DEMO-CHECKLIST.md). Speak o
 
 > This is Meenakshi Traders, the branch ending in eight one two. I’ll open its billing rows. June shows thirty-five units and forty-five lakh fifteen thousand rupees billed. In July it’s forty-eight units and forty-five lakh twelve thousand. That’s thirteen extra units, yet the billed value actually fell by three thousand rupees. So I’d ask the owner what changed in product mix or pricing. We don’t have individual product records, so that’s a question we can investigate.
 
-## 01:00–01:45 · Plan a constrained route
+## 01:00–01:41 · Plan a constrained route
 
-**Click** Today → **Build my beat**. Keep Kumaran Agencies · OA0052 and Greedy priority. Click **90 min** → **Accept new beat**. Open **Why this stop?** for Thangam Telecom, then **Close**. Show the second stop. At 01:42 open **Outlets**.
+**Click** Today → **Build my beat**. Keep Kumaran Agencies · OA0052 and Greedy priority. Click **90 min** → **Accept new beat**. Open **Why this stop?** for Thangam Telecom, then **Close**. Show the second stop. Keep the original beat for comparison.
 
 > Back on Today, I’ll build Prakash’s beat. I’m starting at Kumaran Agencies with ninety minutes. Each visit gets fifteen minutes, plus estimated travel. The planner tries each eligible outlet in every possible position and looks for the most priority gained per extra minute. Here we get Thangam Telecom, Sri Krishna Electronics, Karpagam Cellpoint and Ganesh Cellpoint in eighty minutes. Why Thangam? There was earlier billing, followed by two months without positive billing recorded. That’s worth checking. At Sri Krishna, units dropped from thirty-four to twelve. Those are two quite different conversations.
 
-## 01:45–02:20 · Explore a different beat
+## 01:41–02:26 · Stress-test the plan
 
-**Enter** OA0812 in Outlets. Click **Pin**. Show the changed outlet chips and comparison. At 02:12 click **Accept new beat**. Scroll to Meenakshi Traders - Branch and click its name. This is a reversible, computed alternative.
+**Click** Day simulator. Point to Beam, then the on-time percentage. Select the 57-minute dot or button. Scroll to Under the hood. Click Back to beat without accepting a different plan. Open Outlets.
+
+> Prakash has ninety minutes. Before he commits to a route, let’s test it in the digital twin. Auto compares three planners. Beam search scores highest here, with four stops in seventy-seven minutes. But add delays and only about fifty-seven percent of a thousand simulated days finish on time. These are adjustable assumptions. Each dot on the Pareto frontier trades time for priority. Pick a shorter route and watch the buffer grow. Under execution details you can inspect the database index and the distance cache. Nothing changes the day’s plan until Prakash accepts it.
+
+## 02:26–03:01 · Explore a different beat
+
+**Enter** OA0812 in Outlets. Click **Pin**. Show the changed outlet chips and comparison. At 02:53 click **Accept new beat**. Scroll to Meenakshi Traders - Branch and click its name. This is a reversible, computed alternative.
 
 > Suppose Prakash knows the branch owner is available today. I’ll pin that outlet. Look at the two routes. Meenakshi replaces Ganesh Cellpoint. Both plans have four stops, but the new one takes eighty-five minutes and leaves five minutes spare. The score falls from a hundred and seven point one to ninety-six point nine. Those points express our business preferences. They don’t predict revenue. I can decide whether the opportunity is worth that trade-off. I’ll accept it.
 
-## 02:20–02:55 · Identify the right counter
+## 03:01–03:36 · Identify the right counter
 
-**Click** **Prep me in 20 seconds** → **Start visit**. Compare OA0812 and OA0169. Point to July billing and the matching signals. At 02:50 click **Confirm OA0812**. Five contextual prompts appear.
+**Click** **Prep me in 20 seconds** → **Start visit**. Compare OA0812 and OA0169. Point to July billing and the matching signals. At 03:31 click **Confirm OA0812**. Five contextual prompts appear.
 
 > Here’s the short briefing before I walk in. Now there’s a problem with relying on location. These two outlets share coordinates, the owner’s name and a phone number. The branch has forty-eight units in July. The other code has no July row. Combining them would put the conversation against the wrong history. CounterBrief keeps them separate and makes me confirm the code. That records my selection. It can’t prove that I met the owner.
 
-## 02:55–03:45 · Capture the visit
+## 03:36–04:26 · Capture the visit
 
 **Type** “Check demand and margin” in the first answer. Click **Capture outcome →**. Keep **Productive conversation**, 15 minutes. Paste the following note exactly.
 
@@ -44,19 +50,19 @@ The owner requested five units and asked for a better margin. I promised to chec
 
 > The mobile specialist checklist has five prompts. I’ll capture the owner’s concern in plain English. The owner requested five units and asked for a better margin. I promised to check with the distributor and call him on Friday. Watch what happens when I review it. Five units are requested. I haven’t confirmed an order. The local parser suggests me as the owner and resolves Friday to a date I can correct. Saving writes the visit and commitment together. The planner updates the remaining time. In Follow-ups I can open the original visit and see exactly where that promise came from.
 
-## 03:45–04:20 · Test the engineering choices
+## 04:26–05:01 · Test the engineering choices
 
 **Open** **Intelligence Lab**. Show the Madurai 90-minute comparison and scroll to **Billing lapse risk**. Focus on the July holdout and the activation rule. Then select **Insights**.
 
 > I compared three strategies under the same constraints. Here beam search gets a hundred and eight point six points, just ahead of greedy. Across all twelve territories, greedy wins overall. I also trained a model to predict a missing positive billing record next month. On the July test, nineteen of its top twenty matched that outcome. But logistic regression matched that too, and XGBoost missed my earlier validation threshold. That’s why risk stays advisory.
 
-## 04:20–04:40 · Inspect coverage
+## 05:01–05:21 · Inspect coverage
 
 **Show** Insights → **All territories** and **All**. Point to the structured visit, open task and legacy count. Scroll to the coverage and outcome tables. Return to **Today**.
 
 > Management sees the new visit and open commitment separately from five thousand nine hundred and four historical reports. Eight hundred and eleven reports lack a duration. I’d flag those as missing evidence. Drawing conclusions about an individual rep from those gaps would be unfair.
 
-## 04:40–05:00 · Close
+## 05:21–05:41 · Close
 
 **Show** Today and its revised next stop. Leave the screen still. Explain the scope decision, reviewer startup and pilot measure.
 

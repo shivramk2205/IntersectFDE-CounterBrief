@@ -46,3 +46,11 @@ The note extractor understood “5 units” but missed “five units” in the a
 The default walkthrough needs no AI account or API key. Local code retrieves evidence by outlet ID, builds questions from templates and extracts a draft from a short English note. An optional OpenAI-compatible provider can reorder approved questions. Tests simulated valid responses, unavailable service and invalid evidence. No live provider call was verified. The machine learning experiment uses exported predictions.
 
 Shivram specified the field workflow, supplied the demo scenario and confirmed redistribution rights. Codex and automated checks performed the technical verification described here. Independent human acceptance testing and physical phone testing remain open. See the [feature matrix](VERIFICATION.md) for scope.
+
+## Post-take-home extension · Day simulator
+
+After the initial take-home, I asked Codex to extend the released app with five connected planning tools and keep the same free deployment. This additional work falls outside the original eight-hour scope.
+
+Codex implemented the three-solver comparison, the read-only route scenario, seeded Monte Carlo trials, a sampled Pareto frontier and the indexed SQLite comparison. It wrote the tests and browser controls, recorded the updated workflow with Playwright and updated the documentation. Sound generated the additional narration in the same synthetic voice. The simulator uses local mathematics and the original data. Its uncertainty inputs are explicit assumptions, with no learned probability model.
+
+One review caught a misleading recommendation. The initial interface called the highest-scoring route inside the 90th-percentile budget “safer” even if a reviewer had already picked a shorter route that also met the budget. The action now offers a higher score in that case. Automated checks also compare every displayed frontier choice with a fresh planner preview, verify no simulation writes into visit history, and exercise both zero disruption and complete owner unavailability.

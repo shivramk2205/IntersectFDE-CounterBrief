@@ -20,7 +20,10 @@ const quick = !!process.env.QUICK;
   const start = Date.now();
   const wait = (ms) => page.waitForTimeout(ms);
   const at = async (s) => {
-    if (!quick) await wait(Math.max(0, start + s * 1000 - Date.now()));
+    if (!quick)
+      await wait(
+        Math.max(0, start + (s + (s >= 102 ? 41 : 0)) * 1000 - Date.now()),
+      );
     console.log(s, Math.round((Date.now() - start) / 1000));
   };
   const loc = (s) => page.locator(s).first();
@@ -112,6 +115,27 @@ const quick = !!process.env.QUICK;
     await dialog("close");
     await at(96);
     await move("article:nth-of-type(2) .name");
+    const twinAt = async (t) => {
+      if (!quick) await wait(Math.max(0, start + t * 1000 - Date.now()));
+    };
+    await twinAt(101);
+    await click("[data-a=openTwin]");
+    await page.waitForSelector(".twin");
+    assert((await text(".prob")).includes("57.3%"));
+    await twinAt(108);
+    await move(".runner .won");
+    await twinAt(115);
+    await move(".prob");
+    await twinAt(122);
+    await move(".pareto");
+    await twinAt(127);
+    await click(".routeChoices button:nth-last-child(2)");
+    await twinAt(131);
+    await move("#execution");
+    await twinAt(136);
+    await move("#execution code");
+    await twinAt(140);
+    await click("[data-a=backTwin]");
     await at(102);
     await search();
     await at(108);

@@ -1137,3 +1137,173 @@ th:first-child {
     padding-bottom: 6px;
   }
 }
+
+/* Day simulator */
+.twin,
+.twinGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.twinGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.twin .card {
+  min-width: 0;
+  margin: 0;
+  scroll-margin-top: 90px;
+}
+.twinHero {
+  padding: 22px;
+  border-radius: 19px;
+  background: linear-gradient(112deg, #102a43, #0d4852);
+  color: white;
+}
+.twinHero h2,
+.twinHero .label {
+  color: white;
+}
+.twinHero p,
+.twinHero small {
+  color: #cae5e5;
+}
+.twinHero p {
+  margin-bottom: 0;
+}
+.runner,
+.routeChoices {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.runner > div,
+.routeChoices button {
+  flex: 1 1 auto;
+  border: 1px solid #91b7ba66;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.twin small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.twinHero .won {
+  background: #0a6564;
+  border-color: #6ee4c7;
+}
+.twinHero .won b {
+  color: #064c42;
+}
+.routeChoices button {
+  color: var(--navy);
+  background: white;
+  display: block;
+  line-height: 1.6;
+  min-width: 77px;
+}
+.routeChoices button[aria-pressed="true"] {
+  background: var(--navy);
+  color: white;
+}
+.routeChoices button[aria-pressed="true"] small {
+  color: #ace7df;
+}
+.pareto {
+  display: block;
+  width: 100%;
+  max-height: 215px;
+}
+.pareto text {
+  fill: #526978;
+  font-size: 11px;
+}
+.prob {
+  color: var(--teal);
+  font-weight: 600;
+}
+.prob strong {
+  font-size: 34px;
+  letter-spacing: -1.5px;
+}
+.twin progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--teal);
+}
+.twinStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.twinStats > div {
+  background: #f1f6f7;
+  padding: 12px;
+  border-radius: 12px;
+  min-width: 0;
+}
+.twinStats strong {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+}
+.twinStop {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.twinStop b {
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--teal);
+  padding: 4px 10px;
+}
+.twinStop strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.twin code {
+  display: block;
+  overflow-wrap: anywhere;
+  background: var(--navy);
+  color: #9cefdc;
+  padding: 13px;
+  border-radius: 10px;
+}
+@media (max-width: 800px) {
+  .twinGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .twinHero {
+    padding: 16px;
+  }
+  .twinHero .runner > div {
+    flex-basis: 100%;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .twinHero small {
+    margin-left: auto;
+  }
+  .twinStop {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .twinStats strong {
+    font-size: 18px;
+  }
+  .head:has([data-a="openTwin"]) {
+    flex-wrap: wrap;
+  }
+  .head [data-a="openTwin"],
+  .head [data-a="urgentSearch"] {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}

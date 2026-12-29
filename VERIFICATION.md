@@ -16,12 +16,16 @@ Reviewed 29 December 2026 on macOS arm64. Tests ran on temporary SQLite files. N
 | Billing lapse experiment | Implemented and verified | CPU XGBoost 2.1.4 and scikit-learn 1.6.1 | Two training runs, byte comparison, cutoff leakage test, native contributions, evaluation and Lab | Single holdout month. Risk disabled in prioritization |
 | Insights and Lab | Implemented and verified | Aggregates, SVG, HTML tables | Territory and layer filters, raw source, benchmark rerun and infeasibility simulation | Demo views accessible without role enforcement |
 | Offline capture | Partially implemented | IndexedDB, UUID and reconnect handling | Playwright switched network off before Save, then on, verified one visit after reload | Confirmed submissions only. No installable shell or offline cold start |
+| Auto optimize | Implemented | Portfolio of three existing solvers | Constraint and objective tests across 12 territories, acceptance and reload | Runs all three and has no optimality certificate |
+| Digital twin and Monte Carlo | Implemented | In-memory route timeline and 1,000 seeded trials per choice | No writes, repeatability, extreme inputs, owner outcomes, pin conflicts | Delays and absences are illustrative |
+| Pareto frontier | Implemented | Non-dominated time and priority pairs | Dominance tests, route reproduction, interactive selection and reload | Covers sampled routes only |
+| Execution intelligence | Implemented | SQLite covering index, query plan and cache counters | Checked 820 source rows and 67 equivalent results, live index plan | Single-run timings vary |
 | Compose delivery | See [live verification](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) | Python slim image, named volume and health check | Clean runner times Compose and checks a restart | Docker CLI unavailable on local Mac |
 | QR, GPS proof, in-app voice capture, dark mode, payments and admin access control | Not implemented | None | No claims made | Outside this demo |
 
 ## Recorded checks
 
-- `python3 -m unittest -v` passed all 19 tests. Cases include signed synthetic billing, exact 14/15-minute cutoffs, missing records, all territories, incompatible outcomes, task and request isolation, chronological features, failure fallback and invalid evidence.
+- `python3 -m unittest -v` passed all 26 tests. Cases include signed synthetic billing, exact 14/15-minute cutoffs, missing records, all territories, incompatible outcomes, task and request isolation, chronological features, failure fallback and invalid evidence.
 - `python3 benchmark.py` produced 108 results across 12 territories, 3 methods and 60/90/120 minutes. No budget violations. [Full JSON](benchmarks.json) includes codes, leg distances, runtime and due counts.
 - `python train.py` ran twice in an isolated Python 3.11 environment. A recursive diff of both model directories found no differences. [Evaluation and schema](model/evaluation.json) contain the exact metrics. [README](README.md) explains the decision to retain rule-based ranking.
 - Rollup WASM bundled the app.js import graph to an unshipped QA file. The delivered interface serves those same source modules directly.
@@ -46,3 +50,10 @@ The reviewer command is exercised by [.github/workflows/verify.yml](.github/work
 [Open the public demo](https://shivramk2205.github.io/IntersectFDE-CounterBrief/) · [Pages deployment](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/runs/52485422209)
 
 Playwright Chromium exercised the public URL with the journey and controls scripts and a longer wait allowance for network loading. The fresh browser opened Today with BDM002, 67 outlets and four planned stops. The journey checked billing, pinning, branch confirmation, capture, task operations, reload, owner unavailable, replanning, Lab, Insights and switching profiles. The controls suite covered search, filters, simulation, chart interaction and manual commitment creation. The browser edition uses local storage for changes. These checks provide no assurance of cross-device sync or multi-user access control.
+
+
+## Simulator checks
+
+Run `python3 -m unittest -v` for the backend checks and `python3 qa/run.py twin` with the browser prerequisites above for the interactive journey. The hosted release probe also checks the simulator before seeding its isolated database. [Desktop](screenshots/Simulator1440.png) · [Mobile](screenshots/Simulator390.png) · [Query plan](screenshots/Execution390.png)
+
+The [extended Pages deployment](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/runs/52509666328) passed the public simulator, controls and visit journeys in Chromium. Tests confirmed that changing assumptions updates the risk result, selecting an efficient point reproduces its route, accepting Auto survives a reload, and the public execution panel exposes the covering index. Local responsive runs checked the existing seven screens at six widths. The simulator was checked at 390 and 1440 pixels.

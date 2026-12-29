@@ -64,7 +64,7 @@ def options(area, p):
     start = p.get("start") or next(k for k, o in area.items() if o["xy"])
     require(start in area and area[start]["xy"], "Choose an origin with coordinates.")
     cfg = dict(start=start, method=p.get("method", "Greedy"))
-    require(cfg["method"] in METHODS)
+    require(cfg["method"] in METHODS + ["Auto"])
     for key, default, low, high in [
         ("budget", 90, 0, 1440),
         ("limit", 5, 1, 5),
@@ -99,7 +99,26 @@ def points(o):
     )
 
 
-def solve(area, cfg, fixed=None):
+def portfolio(area, cfg, samples=None):
+    tick = perf_counter()
+    candidates = []
+    for method in METHODS:
+        candidate = solve(area, dict(cfg, method=method), samples=samples)
+        candidates.append(dict(candidate, method=method))
+    best = min(
+        candidates, key=lambda x: (-x["points"], x["total"], x["travel"], x["route"])
+    )
+    return dict(
+        best,
+        selected=best["method"],
+        comparisons=candidates,
+        runtime=round((perf_counter() - tick) * 1000, 3),
+    )
+
+
+def solve(area, cfg, fixed=None, samples=None):
+    if cfg["method"] == "Auto" and fixed is None:
+        return portfolio(area, cfg)
     tick = perf_counter()
     start, service, speed, budget, method = [
         cfg[k] for k in ("start", "service", "speed", "budget", "method")
@@ -158,6 +177,12 @@ def solve(area, cfg, fixed=None):
         and points(o) > 0
         and o["status"] not in ("Hold", "Inactive")
     )
+
+    def record(route):
+        if samples is not None and route:
+            samples.append(dict(result(route), method=method, limit=len(route)))
+
+    record(route)
     frontier = [route]
     while len(route) < cfg["limit"]:
         choices = {}
@@ -184,4 +209,5 @@ def solve(area, cfg, fixed=None):
             break
         frontier = sorted(choices, key=choices.get)[: 12 if method == "Beam" else 1]
         route = frontier[0]
+        record(route)
     return result(route)

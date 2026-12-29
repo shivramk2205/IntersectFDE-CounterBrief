@@ -20,13 +20,13 @@ for line in (HERE / "runtime.sha256").read_text().splitlines():
         urllib.request.urlretrieve("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/" + name, file)
     if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
         raise ValueError(name)
-for name in ["app.js", "ui.js", "icons.js", "planner.js", "analytics.js", "visit.js",
+for name in ["twin.js", "app.js", "ui.js", "icons.js", "planner.js", "analytics.js", "visit.js",
              "queue.js", "index.html", "style.css", "inter.woff2", "ICON-LICENSE.txt", "FONT-LICENSE.txt"]:
     shutil.copyfile(ROOT / name, out / name)
 for name in ["worker.js", "browser.js"]:
     shutil.copyfile(HERE / name, out / name)
 with zipfile.ZipFile(out / "counterbrief.zip", "w", zipfile.ZIP_DEFLATED) as archive:
-    for name in ["app.py", "storage.py", "catalog.py", "routing.py", "copilot.py",
+    for name in ["intelligence.py", "app.py", "storage.py", "catalog.py", "routing.py", "copilot.py",
                  "templates.json", "model/evaluation.json", "model/predictions.json",
                  "data/bdms.csv", "data/billing-monthly.csv", "data/outlets.csv", "data/visit-log.csv"]:
         archive.write(ROOT / name, name)

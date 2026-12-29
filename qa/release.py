@@ -63,7 +63,12 @@ def verify(stage):
     assert o["brief"]["delta"] == [13, -3000]
     assert o["xy"] == s["area"]["OA0169"]["xy"]
     assert request("/source", {"id": "OA0812@2026-07"})["Value"] == "4512000"
-    for method in ("Nearest", "Greedy", "Beam"):
+    twin = request("/twin", {"budget": 90})
+    assert twin["trials"] == 1000 and twin["query"]["matched"] == 67
+    assert twin["winner"] == "Beam" and twin["choices"][-1]["p90"] == 96
+    assert "ix_town" in " ".join(twin["query"]["plan"])
+    print("Simulator, Auto, Monte Carlo, frontier and indexed territory lookup passed")
+    for method in ("Nearest", "Greedy", "Beam", "Auto"):
         p = request("/plan", dict(method=method, budget=90, pins=[BRANCH]))
         assert BRANCH in p["route"] and p["total"] <= 90
     lab = request("/lab", {"budget": 120})

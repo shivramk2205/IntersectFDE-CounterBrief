@@ -20,6 +20,7 @@ from catalog import (
     shops,
     town,
 )
+from intelligence import experiment
 from routing import METHODS, WEIGHTS, options, priority, require, solve
 from storage import OUTCOMES, active, connect, evaluation, init, load, matched, save
 
@@ -80,10 +81,12 @@ def api(path, p):
         area = load(db, territory, day, existing.get("weights", WEIGHTS))
         if path == "/prep":
             return copilot.prepare(p["code"], area[p["code"]])
-        cfg = options(area, p if path in ("/plan", "/accept") else existing)
-        if path in ("/plan", "/accept"):
+        cfg = options(area, p if path in ("/plan", "/accept", "/twin") else existing)
+        if path in ("/plan", "/accept", "/twin"):
             for o in area.values():
                 o["scores"] = priority(o, day, cfg["weights"], active)
+        if path == "/twin":
+            return experiment(db, territory, area, cfg, p)
         if path == "/visit":
             if save(db, p, area):
                 k = p["code"]
