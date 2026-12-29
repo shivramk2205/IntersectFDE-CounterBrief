@@ -61,7 +61,7 @@ function settings() {
       "Settings",
       "Demo profiles · no password or production authentication",
     ) +
-    `<section class="card"><h2>Territory profile</h2>${profiles()}<p>Plans are saved per BDM and local day. Visit history and commitments remain available across days.</p><h2>Counter Copilot</h2><p>${S.data.configured ? "Provider configured. Only Prep sends prompt choices, codes, source IDs and billing changes for ranking." : "Local deterministic rules. No model endpoint configured."} Notes, contacts and owner names remain local.</p><h2>Field reliability</h2><p>Confirmed submissions interrupted by network loss stay in this browser until sync. An unsent form is discarded on close. Reopening the app and extracting notes require the server.</p>${btn("nav", "Planning preferences", "Beat", "outline", "settings")}</section>`
+    `<section class="card"><h2>Territory profile</h2>${profiles()}<p>Plans are saved per BDM and local day. Visit history and commitments remain available across days.</p><h2>Counter Copilot</h2><p>${S.data.configured ? "Provider configured. Only Prep sends prompt choices, codes, source IDs and billing changes for ranking." : "Local deterministic rules. No model endpoint configured."} Notes, contacts and owner names remain local.</p><h2>Field reliability</h2><p>${window.counterBriefPost ? "This public demo runs in your browser. Visits, plans and follow-ups stay in this browser profile. Clearing site data removes them. Use sample notes only. Opening the app requires internet access." : "Confirmed submissions interrupted by network loss stay in this browser until sync. An unsent form is discarded on close. Reopening the app and extracting notes require the server."}</p>${btn("nav", "Planning preferences", "Beat", "outline", "settings")}</section>`
   );
 }
 function profiles() {
@@ -91,7 +91,7 @@ function shell() {
       .map((k) => item(k))
       .join("") +
     '</nav><div class="railfoot">' +
-    label("Field workspace", "layers") +
+    label(window.counterBriefPost ? "Browser demo" : "Field workspace", "layers") +
     "<small>Billing through July 2026</small></div>";
   $("#dock").innerHTML =
     entries

@@ -157,6 +157,8 @@ export function modal(title, html, mode = "") {
   d.scrollTop = 0;
 }
 export async function post(path, obj = {}) {
+  if (window.counterBriefPost)
+    return window.counterBriefPost(path, { bdm: S.bdm, ...obj });
   const r = await fetch("/" + path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
