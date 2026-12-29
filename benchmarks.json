@@ -1,0 +1,2586 @@
+[
+  {
+    "bdm": "BDM001",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0003",
+    "route": [
+      "OA0483",
+      "OA0437"
+    ],
+    "total": 37,
+    "travel": 6.3,
+    "legs": [
+      0.7,
+      1.39
+    ],
+    "points": 47.4,
+    "due": 0,
+    "runtime": 0.609,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM001",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0003",
+    "route": [
+      "OA0539",
+      "OA0483",
+      "OA0437"
+    ],
+    "total": 60,
+    "travel": 14.4,
+    "legs": [
+      1.69,
+      1.74,
+      1.39
+    ],
+    "points": 51.4,
+    "due": 0,
+    "runtime": 0.717,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM001",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0003",
+    "route": [
+      "OA0613",
+      "OA0421"
+    ],
+    "total": 55,
+    "travel": 24.0,
+    "legs": [
+      2.54,
+      5.48
+    ],
+    "points": 52.0,
+    "due": 0,
+    "runtime": 4.944,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM001",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0003",
+    "route": [
+      "OA0483",
+      "OA0437",
+      "OA0539",
+      "OA0436"
+    ],
+    "total": 77,
+    "travel": 16.7,
+    "legs": [
+      0.7,
+      1.39,
+      3.11,
+      0.36
+    ],
+    "points": 55.4,
+    "due": 0,
+    "runtime": 1.084,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM001",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0003",
+    "route": [
+      "OA0483",
+      "OA0437",
+      "OA0157",
+      "OA0551"
+    ],
+    "total": 82,
+    "travel": 21.4,
+    "legs": [
+      0.7,
+      1.39,
+      3.19,
+      1.86
+    ],
+    "points": 96.4,
+    "due": 0,
+    "runtime": 1.149,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM001",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0003",
+    "route": [
+      "OA0613",
+      "OA0421",
+      "OA0396"
+    ],
+    "total": 77,
+    "travel": 31.1,
+    "legs": [
+      2.54,
+      5.48,
+      2.36
+    ],
+    "points": 77.2,
+    "due": 0,
+    "runtime": 9.857,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM001",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0003",
+    "route": [
+      "OA0483",
+      "OA0437",
+      "OA0539",
+      "OA0436",
+      "OA0481"
+    ],
+    "total": 93,
+    "travel": 17.6,
+    "legs": [
+      0.7,
+      1.39,
+      3.11,
+      0.36,
+      0.29
+    ],
+    "points": 79.6,
+    "due": 0,
+    "runtime": 1.317,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM001",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0003",
+    "route": [
+      "OA0483",
+      "OA0437",
+      "OA0157",
+      "OA0551",
+      "OA0163"
+    ],
+    "total": 105,
+    "travel": 29.0,
+    "legs": [
+      0.7,
+      1.39,
+      3.19,
+      1.86,
+      2.53
+    ],
+    "points": 121.4,
+    "due": 0,
+    "runtime": 1.538,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM001",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0003",
+    "route": [
+      "OA0613",
+      "OA0421",
+      "OA0396",
+      "OA0041"
+    ],
+    "total": 116,
+    "travel": 55.9,
+    "legs": [
+      2.54,
+      5.48,
+      2.36,
+      8.26
+    ],
+    "points": 103.9,
+    "due": 0,
+    "runtime": 18.442,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0052",
+    "route": [
+      "OA0728",
+      "OA0215",
+      "OA0562"
+    ],
+    "total": 52,
+    "travel": 6.0,
+    "legs": [
+      0.43,
+      1.01,
+      0.57
+    ],
+    "points": 62.6,
+    "due": 0,
+    "runtime": 0.978,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0052",
+    "route": [
+      "OA0728",
+      "OA0215",
+      "OA0673"
+    ],
+    "total": 57,
+    "travel": 11.2,
+    "legs": [
+      0.43,
+      1.01,
+      2.29
+    ],
+    "points": 82.9,
+    "due": 0,
+    "runtime": 0.883,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0052",
+    "route": [
+      "OA0728",
+      "OA0215",
+      "OA0160"
+    ],
+    "total": 60,
+    "travel": 14.5,
+    "legs": [
+      0.43,
+      1.01,
+      3.38
+    ],
+    "points": 83.6,
+    "due": 0,
+    "runtime": 9.529,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0052",
+    "route": [
+      "OA0728",
+      "OA0215",
+      "OA0562",
+      "OA0167",
+      "OA0431"
+    ],
+    "total": 88,
+    "travel": 12.7,
+    "legs": [
+      0.43,
+      1.01,
+      0.57,
+      1.76,
+      0.46
+    ],
+    "points": 71.4,
+    "due": 0,
+    "runtime": 1.378,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0052",
+    "route": [
+      "OA0728",
+      "OA0215",
+      "OA0673",
+      "OA0772"
+    ],
+    "total": 80,
+    "travel": 19.9,
+    "legs": [
+      0.43,
+      1.01,
+      2.29,
+      2.91
+    ],
+    "points": 107.1,
+    "due": 0,
+    "runtime": 1.458,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0052",
+    "route": [
+      "OA0215",
+      "OA0728",
+      "OA0569",
+      "OA0160"
+    ],
+    "total": 77,
+    "travel": 16.6,
+    "legs": [
+      0.76,
+      1.01,
+      1.99,
+      1.76
+    ],
+    "points": 108.6,
+    "due": 0,
+    "runtime": 19.518,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0052",
+    "route": [
+      "OA0728",
+      "OA0215",
+      "OA0562",
+      "OA0167",
+      "OA0431"
+    ],
+    "total": 88,
+    "travel": 12.7,
+    "legs": [
+      0.43,
+      1.01,
+      0.57,
+      1.76,
+      0.46
+    ],
+    "points": 71.4,
+    "due": 0,
+    "runtime": 1.658,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0052",
+    "route": [
+      "OA0728",
+      "OA0215",
+      "OA0673",
+      "OA0772",
+      "OA0160"
+    ],
+    "total": 98,
+    "travel": 22.4,
+    "legs": [
+      0.43,
+      1.01,
+      2.29,
+      2.91,
+      0.83
+    ],
+    "points": 132.6,
+    "due": 0,
+    "runtime": 1.914,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM002",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0052",
+    "route": [
+      "OA0728",
+      "OA0215",
+      "OA0160",
+      "OA0558",
+      "OA0719"
+    ],
+    "total": 118,
+    "travel": 42.5,
+    "legs": [
+      0.43,
+      1.01,
+      3.38,
+      6.06,
+      3.27
+    ],
+    "points": 135.4,
+    "due": 0,
+    "runtime": 28.638,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0002",
+    "route": [
+      "OA0723",
+      "OA0277"
+    ],
+    "total": 43,
+    "travel": 12.7,
+    "legs": [
+      1.6,
+      2.65
+    ],
+    "points": 19.0,
+    "due": 0,
+    "runtime": 0.674,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0002",
+    "route": [
+      "OA0820",
+      "OA0750",
+      "OA0430"
+    ],
+    "total": 55,
+    "travel": 9.7,
+    "legs": [
+      2.03,
+      0.5,
+      0.72
+    ],
+    "points": 70.5,
+    "due": 0,
+    "runtime": 1.031,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0002",
+    "route": [
+      "OA0072",
+      "OA0289"
+    ],
+    "total": 55,
+    "travel": 24.5,
+    "legs": [
+      4.07,
+      4.1
+    ],
+    "points": 59.6,
+    "due": 0,
+    "runtime": 5.901,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0002",
+    "route": [
+      "OA0723",
+      "OA0277",
+      "OA0430",
+      "OA0750"
+    ],
+    "total": 78,
+    "travel": 17.3,
+    "legs": [
+      1.6,
+      2.65,
+      0.8,
+      0.72
+    ],
+    "points": 65.0,
+    "due": 0,
+    "runtime": 1.348,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0002",
+    "route": [
+      "OA0228",
+      "OA0820",
+      "OA0750",
+      "OA0430",
+      "OA0345"
+    ],
+    "total": 90,
+    "travel": 14.2,
+    "legs": [
+      2.03,
+      0.0,
+      0.5,
+      0.72,
+      1.47
+    ],
+    "points": 99.0,
+    "due": 0,
+    "runtime": 1.543,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0002",
+    "route": [
+      "OA0277",
+      "OA0430",
+      "OA0072",
+      "OA0289"
+    ],
+    "total": 90,
+    "travel": 30.0,
+    "legs": [
+      2.12,
+      0.8,
+      2.97,
+      4.1
+    ],
+    "points": 100.6,
+    "due": 0,
+    "runtime": 13.137,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0002",
+    "route": [
+      "OA0723",
+      "OA0277",
+      "OA0430",
+      "OA0750",
+      "OA0228"
+    ],
+    "total": 94,
+    "travel": 18.8,
+    "legs": [
+      1.6,
+      2.65,
+      0.8,
+      0.72,
+      0.5
+    ],
+    "points": 69.0,
+    "due": 0,
+    "runtime": 1.734,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0002",
+    "route": [
+      "OA0820",
+      "OA0750",
+      "OA0430",
+      "OA0345",
+      "OA0289"
+    ],
+    "total": 97,
+    "travel": 21.8,
+    "legs": [
+      2.03,
+      0.5,
+      0.72,
+      1.47,
+      2.54
+    ],
+    "points": 128.4,
+    "due": 0,
+    "runtime": 2.093,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM003",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0002",
+    "route": [
+      "OA0289",
+      "OA0072",
+      "OA0266",
+      "OA0680"
+    ],
+    "total": 113,
+    "travel": 52.1,
+    "legs": [
+      6.55,
+      4.1,
+      5.67,
+      1.04
+    ],
+    "points": 117.5,
+    "due": 0,
+    "runtime": 24.556,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0019",
+    "route": [
+      "OA0473",
+      "OA0137",
+      "OA0168"
+    ],
+    "total": 57,
+    "travel": 11.9,
+    "legs": [
+      1.88,
+      0.52,
+      1.58
+    ],
+    "points": 55.3,
+    "due": 0,
+    "runtime": 0.788,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0019",
+    "route": [
+      "OA0473",
+      "OA0137",
+      "OA0032"
+    ],
+    "total": 60,
+    "travel": 14.1,
+    "legs": [
+      1.88,
+      0.52,
+      2.31
+    ],
+    "points": 73.5,
+    "due": 0,
+    "runtime": 0.713,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0019",
+    "route": [
+      "OA0075",
+      "OA0038"
+    ],
+    "total": 58,
+    "travel": 27.4,
+    "legs": [
+      8.6,
+      0.54
+    ],
+    "points": 59.6,
+    "due": 0,
+    "runtime": 4.363,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0019",
+    "route": [
+      "OA0473",
+      "OA0137",
+      "OA0168",
+      "OA0357"
+    ],
+    "total": 76,
+    "travel": 15.7,
+    "legs": [
+      1.88,
+      0.52,
+      1.58,
+      1.25
+    ],
+    "points": 63.3,
+    "due": 0,
+    "runtime": 1.104,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0019",
+    "route": [
+      "OA0249",
+      "OA0473",
+      "OA0137",
+      "OA0032"
+    ],
+    "total": 86,
+    "travel": 25.4,
+    "legs": [
+      2.83,
+      2.79,
+      0.52,
+      2.31
+    ],
+    "points": 87.5,
+    "due": 0,
+    "runtime": 1.181,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0019",
+    "route": [
+      "OA0363",
+      "OA0269",
+      "OA0038"
+    ],
+    "total": 88,
+    "travel": 42.8,
+    "legs": [
+      7.26,
+      2.65,
+      4.36
+    ],
+    "points": 93.5,
+    "due": 0,
+    "runtime": 9.954,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0019",
+    "route": [
+      "OA0473",
+      "OA0137",
+      "OA0168",
+      "OA0357",
+      "OA0032"
+    ],
+    "total": 99,
+    "travel": 23.1,
+    "legs": [
+      1.88,
+      0.52,
+      1.58,
+      1.25,
+      2.48
+    ],
+    "points": 87.5,
+    "due": 0,
+    "runtime": 1.35,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0019",
+    "route": [
+      "OA0473",
+      "OA0137",
+      "OA0032",
+      "OA0363",
+      "OA0279"
+    ],
+    "total": 114,
+    "travel": 38.8,
+    "legs": [
+      1.88,
+      0.52,
+      2.31,
+      7.2,
+      1.04
+    ],
+    "points": 127.7,
+    "due": 0,
+    "runtime": 1.462,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM004",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0019",
+    "route": [
+      "OA0363",
+      "OA0269",
+      "OA0038",
+      "OA0116"
+    ],
+    "total": 113,
+    "travel": 52.2,
+    "legs": [
+      7.26,
+      2.65,
+      4.36,
+      3.13
+    ],
+    "points": 124.7,
+    "due": 0,
+    "runtime": 19.136,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0011",
+    "route": [
+      "OA0330",
+      "OA0379",
+      "OA0258"
+    ],
+    "total": 52,
+    "travel": 6.1,
+    "legs": [
+      0.29,
+      0.83,
+      0.91
+    ],
+    "points": 85.7,
+    "due": 0,
+    "runtime": 1.146,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0011",
+    "route": [
+      "OA0379",
+      "OA0258",
+      "OA0744"
+    ],
+    "total": 56,
+    "travel": 10.3,
+    "legs": [
+      0.64,
+      0.91,
+      1.87
+    ],
+    "points": 92.3,
+    "due": 0,
+    "runtime": 1.055,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0011",
+    "route": [
+      "OA0379",
+      "OA0258",
+      "OA0744"
+    ],
+    "total": 56,
+    "travel": 10.3,
+    "legs": [
+      0.64,
+      0.91,
+      1.87
+    ],
+    "points": 92.3,
+    "due": 0,
+    "runtime": 11.177,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0011",
+    "route": [
+      "OA0330",
+      "OA0379",
+      "OA0258",
+      "OA0356",
+      "OA0744"
+    ],
+    "total": 87,
+    "travel": 11.7,
+    "legs": [
+      0.29,
+      0.83,
+      0.91,
+      1.3,
+      0.58
+    ],
+    "points": 120.5,
+    "due": 0,
+    "runtime": 1.675,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0011",
+    "route": [
+      "OA0330",
+      "OA0379",
+      "OA0258",
+      "OA0744",
+      "OA0693"
+    ],
+    "total": 90,
+    "travel": 14.3,
+    "legs": [
+      0.29,
+      0.83,
+      0.91,
+      1.87,
+      0.88
+    ],
+    "points": 130.5,
+    "due": 0,
+    "runtime": 1.8,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0011",
+    "route": [
+      "OA0379",
+      "OA0258",
+      "OA0744",
+      "OA0816"
+    ],
+    "total": 86,
+    "travel": 25.8,
+    "legs": [
+      0.64,
+      0.91,
+      1.87,
+      5.18
+    ],
+    "points": 121.0,
+    "due": 0,
+    "runtime": 23.563,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0011",
+    "route": [
+      "OA0330",
+      "OA0379",
+      "OA0258",
+      "OA0356",
+      "OA0744"
+    ],
+    "total": 87,
+    "travel": 11.7,
+    "legs": [
+      0.29,
+      0.83,
+      0.91,
+      1.3,
+      0.58
+    ],
+    "points": 120.5,
+    "due": 0,
+    "runtime": 2.125,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0011",
+    "route": [
+      "OA0330",
+      "OA0379",
+      "OA0573",
+      "OA0258",
+      "OA0744"
+    ],
+    "total": 93,
+    "travel": 17.4,
+    "legs": [
+      0.29,
+      0.83,
+      1.24,
+      1.56,
+      1.87
+    ],
+    "points": 140.7,
+    "due": 0,
+    "runtime": 2.423,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM005",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0011",
+    "route": [
+      "OA0258",
+      "OA0744",
+      "OA0233",
+      "OA0248",
+      "OA0816"
+    ],
+    "total": 120,
+    "travel": 44.1,
+    "legs": [
+      1.27,
+      1.87,
+      3.62,
+      1.99,
+      5.96
+    ],
+    "points": 147.4,
+    "due": 0,
+    "runtime": 36.928,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0001",
+    "route": [
+      "OA0649",
+      "OA0648",
+      "OA0070"
+    ],
+    "total": 49,
+    "travel": 3.8,
+    "legs": [
+      0.56,
+      0.2,
+      0.52
+    ],
+    "points": 32.2,
+    "due": 0,
+    "runtime": 0.88,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0001",
+    "route": [
+      "OA0499",
+      "OA0658",
+      "OA0247"
+    ],
+    "total": 52,
+    "travel": 6.7,
+    "legs": [
+      0.93,
+      0.59,
+      0.72
+    ],
+    "points": 85.2,
+    "due": 0,
+    "runtime": 0.872,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0001",
+    "route": [
+      "OA0499",
+      "OA0658",
+      "OA0247"
+    ],
+    "total": 52,
+    "travel": 6.7,
+    "legs": [
+      0.93,
+      0.59,
+      0.72
+    ],
+    "points": 85.2,
+    "due": 0,
+    "runtime": 8.241,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0001",
+    "route": [
+      "OA0649",
+      "OA0648",
+      "OA0070",
+      "OA0499",
+      "OA0658"
+    ],
+    "total": 87,
+    "travel": 11.1,
+    "legs": [
+      0.56,
+      0.2,
+      0.52,
+      1.84,
+      0.59
+    ],
+    "points": 93.2,
+    "due": 0,
+    "runtime": 1.14,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0001",
+    "route": [
+      "OA0070",
+      "OA0649",
+      "OA0499",
+      "OA0658",
+      "OA0247"
+    ],
+    "total": 89,
+    "travel": 13.1,
+    "legs": [
+      0.94,
+      0.66,
+      1.46,
+      0.59,
+      0.72
+    ],
+    "points": 113.4,
+    "due": 0,
+    "runtime": 1.33,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0001",
+    "route": [
+      "OA0499",
+      "OA0658",
+      "OA0247",
+      "OA0517"
+    ],
+    "total": 80,
+    "travel": 19.9,
+    "legs": [
+      0.93,
+      0.59,
+      0.72,
+      4.4
+    ],
+    "points": 111.4,
+    "due": 0,
+    "runtime": 17.576,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0001",
+    "route": [
+      "OA0649",
+      "OA0648",
+      "OA0070",
+      "OA0499",
+      "OA0658"
+    ],
+    "total": 87,
+    "travel": 11.1,
+    "legs": [
+      0.56,
+      0.2,
+      0.52,
+      1.84,
+      0.59
+    ],
+    "points": 93.2,
+    "due": 0,
+    "runtime": 1.474,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0001",
+    "route": [
+      "OA0070",
+      "OA0499",
+      "OA0658",
+      "OA0247",
+      "OA0641"
+    ],
+    "total": 96,
+    "travel": 20.1,
+    "legs": [
+      0.94,
+      1.84,
+      0.59,
+      0.72,
+      2.63
+    ],
+    "points": 133.6,
+    "due": 0,
+    "runtime": 1.735,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM006",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0001",
+    "route": [
+      "OA0499",
+      "OA0658",
+      "OA0517",
+      "OA0058",
+      "OA0429"
+    ],
+    "total": 110,
+    "travel": 35.0,
+    "legs": [
+      0.93,
+      0.59,
+      4.94,
+      4.62,
+      0.59
+    ],
+    "points": 136.4,
+    "due": 0,
+    "runtime": 25.856,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0004",
+    "route": [
+      "OA0452",
+      "OA0127",
+      "OA0516"
+    ],
+    "total": 54,
+    "travel": 8.0,
+    "legs": [
+      0.95,
+      0.91,
+      0.81
+    ],
+    "points": 13.5,
+    "due": 0,
+    "runtime": 0.831,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0004",
+    "route": [
+      "OA0010",
+      "OA0775",
+      "OA0117"
+    ],
+    "total": 60,
+    "travel": 14.7,
+    "legs": [
+      1.69,
+      0.33,
+      2.86
+    ],
+    "points": 64.3,
+    "due": 0,
+    "runtime": 0.833,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0004",
+    "route": [
+      "OA0010",
+      "OA0775",
+      "OA0117"
+    ],
+    "total": 60,
+    "travel": 14.7,
+    "legs": [
+      1.69,
+      0.33,
+      2.86
+    ],
+    "points": 64.3,
+    "due": 0,
+    "runtime": 7.479,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0004",
+    "route": [
+      "OA0452",
+      "OA0127",
+      "OA0516",
+      "OA0790",
+      "OA0776"
+    ],
+    "total": 88,
+    "travel": 12.9,
+    "legs": [
+      0.95,
+      0.91,
+      0.81,
+      1.04,
+      0.59
+    ],
+    "points": 38.0,
+    "due": 0,
+    "runtime": 1.131,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0004",
+    "route": [
+      "OA0010",
+      "OA0775",
+      "OA0776",
+      "OA0037"
+    ],
+    "total": 85,
+    "travel": 24.1,
+    "legs": [
+      1.69,
+      0.33,
+      3.5,
+      2.52
+    ],
+    "points": 94.5,
+    "due": 0,
+    "runtime": 1.177,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0004",
+    "route": [
+      "OA0010",
+      "OA0180",
+      "OA0153"
+    ],
+    "total": 78,
+    "travel": 32.3,
+    "legs": [
+      1.69,
+      6.05,
+      3.03
+    ],
+    "points": 75.0,
+    "due": 0,
+    "runtime": 11.48,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0004",
+    "route": [
+      "OA0452",
+      "OA0127",
+      "OA0516",
+      "OA0790",
+      "OA0776"
+    ],
+    "total": 88,
+    "travel": 12.9,
+    "legs": [
+      0.95,
+      0.91,
+      0.81,
+      1.04,
+      0.59
+    ],
+    "points": 38.0,
+    "due": 0,
+    "runtime": 1.421,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0004",
+    "route": [
+      "OA0010",
+      "OA0775",
+      "OA0776",
+      "OA0037",
+      "OA0683"
+    ],
+    "total": 109,
+    "travel": 33.9,
+    "legs": [
+      1.69,
+      0.33,
+      3.5,
+      2.52,
+      3.25
+    ],
+    "points": 119.3,
+    "due": 0,
+    "runtime": 1.584,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM007",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0004",
+    "route": [
+      "OA0010",
+      "OA0775",
+      "OA0037",
+      "OA0683",
+      "OA0153"
+    ],
+    "total": 113,
+    "travel": 37.4,
+    "legs": [
+      1.69,
+      0.33,
+      4.68,
+      3.25,
+      2.52
+    ],
+    "points": 124.0,
+    "due": 0,
+    "runtime": 22.487,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0014",
+    "route": [
+      "OA0701",
+      "OA0566",
+      "OA0230"
+    ],
+    "total": 52,
+    "travel": 6.5,
+    "legs": [
+      0.58,
+      0.57,
+      1.03
+    ],
+    "points": 43.3,
+    "due": 0,
+    "runtime": 1.27,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0014",
+    "route": [
+      "OA0230",
+      "OA0270",
+      "OA0519"
+    ],
+    "total": 60,
+    "travel": 14.4,
+    "legs": [
+      1.6,
+      1.06,
+      2.14
+    ],
+    "points": 81.2,
+    "due": 0,
+    "runtime": 1.185,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0014",
+    "route": [
+      "OA0230",
+      "OA0354"
+    ],
+    "total": 46,
+    "travel": 15.2,
+    "legs": [
+      1.6,
+      3.47
+    ],
+    "points": 64.1,
+    "due": 0,
+    "runtime": 8.302,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0014",
+    "route": [
+      "OA0701",
+      "OA0566",
+      "OA0230",
+      "OA0540",
+      "OA0687"
+    ],
+    "total": 88,
+    "travel": 12.3,
+    "legs": [
+      0.58,
+      0.57,
+      1.03,
+      0.96,
+      0.95
+    ],
+    "points": 52.1,
+    "due": 0,
+    "runtime": 1.818,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0014",
+    "route": [
+      "OA0230",
+      "OA0270",
+      "OA0354",
+      "OA0016"
+    ],
+    "total": 83,
+    "travel": 22.8,
+    "legs": [
+      1.6,
+      1.06,
+      3.94,
+      0.98
+    ],
+    "points": 116.6,
+    "due": 0,
+    "runtime": 1.825,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0014",
+    "route": [
+      "OA0230",
+      "OA0354",
+      "OA0016",
+      "OA0692"
+    ],
+    "total": 82,
+    "travel": 21.2,
+    "legs": [
+      1.6,
+      3.47,
+      0.98,
+      1.0
+    ],
+    "points": 117.3,
+    "due": 0,
+    "runtime": 25.348,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0014",
+    "route": [
+      "OA0701",
+      "OA0566",
+      "OA0230",
+      "OA0540",
+      "OA0687"
+    ],
+    "total": 88,
+    "travel": 12.3,
+    "legs": [
+      0.58,
+      0.57,
+      1.03,
+      0.96,
+      0.95
+    ],
+    "points": 52.1,
+    "due": 0,
+    "runtime": 2.192,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0014",
+    "route": [
+      "OA0230",
+      "OA0270",
+      "OA0354",
+      "OA0016",
+      "OA0692"
+    ],
+    "total": 101,
+    "travel": 25.8,
+    "legs": [
+      1.6,
+      1.06,
+      3.94,
+      0.98,
+      1.0
+    ],
+    "points": 141.8,
+    "due": 0,
+    "runtime": 2.483,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM008",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0014",
+    "route": [
+      "OA0105",
+      "OA0519",
+      "OA0230",
+      "OA0354",
+      "OA0016"
+    ],
+    "total": 116,
+    "travel": 40.9,
+    "legs": [
+      2.2,
+      4.51,
+      2.48,
+      3.47,
+      0.98
+    ],
+    "points": 144.3,
+    "due": 0,
+    "runtime": 41.96,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0013",
+    "route": [
+      "OA0221",
+      "OA0366",
+      "OA0370"
+    ],
+    "total": 50,
+    "travel": 4.3,
+    "legs": [
+      0.71,
+      0.55,
+      0.18
+    ],
+    "points": 41.7,
+    "due": 0,
+    "runtime": 1.218,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0013",
+    "route": [
+      "OA0221",
+      "OA0459",
+      "OA0401"
+    ],
+    "total": 57,
+    "travel": 11.3,
+    "legs": [
+      0.71,
+      2.68,
+      0.37
+    ],
+    "points": 79.4,
+    "due": 0,
+    "runtime": 1.134,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0013",
+    "route": [
+      "OA0223",
+      "OA0187",
+      "OA0148"
+    ],
+    "total": 60,
+    "travel": 14.4,
+    "legs": [
+      3.16,
+      0.72,
+      0.93
+    ],
+    "points": 83.2,
+    "due": 0,
+    "runtime": 7.688,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0013",
+    "route": [
+      "OA0221",
+      "OA0366",
+      "OA0370",
+      "OA0690",
+      "OA0548"
+    ],
+    "total": 84,
+    "travel": 8.5,
+    "legs": [
+      0.71,
+      0.55,
+      0.18,
+      0.9,
+      0.51
+    ],
+    "points": 68.6,
+    "due": 0,
+    "runtime": 1.754,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0013",
+    "route": [
+      "OA0221",
+      "OA0594",
+      "OA0718",
+      "OA0459",
+      "OA0401"
+    ],
+    "total": 89,
+    "travel": 13.5,
+    "legs": [
+      0.71,
+      1.11,
+      1.34,
+      0.98,
+      0.37
+    ],
+    "points": 107.1,
+    "due": 0,
+    "runtime": 1.899,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0013",
+    "route": [
+      "OA0459",
+      "OA0320",
+      "OA0418",
+      "OA0148"
+    ],
+    "total": 83,
+    "travel": 22.3,
+    "legs": [
+      3.11,
+      1.63,
+      1.77,
+      0.91
+    ],
+    "points": 115.2,
+    "due": 0,
+    "runtime": 21.552,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0013",
+    "route": [
+      "OA0221",
+      "OA0366",
+      "OA0370",
+      "OA0690",
+      "OA0548"
+    ],
+    "total": 84,
+    "travel": 8.5,
+    "legs": [
+      0.71,
+      0.55,
+      0.18,
+      0.9,
+      0.51
+    ],
+    "points": 68.6,
+    "due": 0,
+    "runtime": 2.149,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0013",
+    "route": [
+      "OA0221",
+      "OA0718",
+      "OA0782",
+      "OA0459",
+      "OA0401"
+    ],
+    "total": 91,
+    "travel": 15.3,
+    "legs": [
+      0.71,
+      2.39,
+      0.84,
+      0.79,
+      0.37
+    ],
+    "points": 126.5,
+    "due": 0,
+    "runtime": 2.439,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM009",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0013",
+    "route": [
+      "OA0148",
+      "OA0418",
+      "OA0459",
+      "OA0595"
+    ],
+    "total": 108,
+    "travel": 47.2,
+    "legs": [
+      4.79,
+      0.91,
+      2.93,
+      7.12
+    ],
+    "points": 118.5,
+    "due": 0,
+    "runtime": 30.776,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0007",
+    "route": [
+      "OA0806",
+      "OA0720",
+      "OA0284"
+    ],
+    "total": 48,
+    "travel": 2.3,
+    "legs": [
+      0.0,
+      0.17,
+      0.58
+    ],
+    "points": 33.0,
+    "due": 0,
+    "runtime": 1.068,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0007",
+    "route": [
+      "OA0806",
+      "OA0798",
+      "OA0520"
+    ],
+    "total": 51,
+    "travel": 5.2,
+    "legs": [
+      0.0,
+      0.75,
+      0.97
+    ],
+    "points": 83.9,
+    "due": 0,
+    "runtime": 1.029,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0007",
+    "route": [
+      "OA0520",
+      "OA0245",
+      "OA0383"
+    ],
+    "total": 60,
+    "travel": 14.7,
+    "legs": [
+      0.97,
+      2.62,
+      1.31
+    ],
+    "points": 87.6,
+    "due": 0,
+    "runtime": 10.203,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0007",
+    "route": [
+      "OA0806",
+      "OA0720",
+      "OA0284",
+      "OA0798",
+      "OA0314"
+    ],
+    "total": 81,
+    "travel": 5.0,
+    "legs": [
+      0.0,
+      0.17,
+      0.58,
+      0.0,
+      0.92
+    ],
+    "points": 80.4,
+    "due": 0,
+    "runtime": 1.578,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0007",
+    "route": [
+      "OA0806",
+      "OA0798",
+      "OA0520",
+      "OA0310",
+      "OA0134"
+    ],
+    "total": 87,
+    "travel": 11.2,
+    "legs": [
+      0.0,
+      0.75,
+      0.97,
+      1.21,
+      0.82
+    ],
+    "points": 132.3,
+    "due": 0,
+    "runtime": 1.698,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0007",
+    "route": [
+      "OA0520",
+      "OA0245",
+      "OA0383",
+      "OA0391"
+    ],
+    "total": 81,
+    "travel": 20.3,
+    "legs": [
+      0.97,
+      2.62,
+      1.31,
+      1.87
+    ],
+    "points": 113.8,
+    "due": 0,
+    "runtime": 20.288,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0007",
+    "route": [
+      "OA0806",
+      "OA0720",
+      "OA0284",
+      "OA0798",
+      "OA0314"
+    ],
+    "total": 81,
+    "travel": 5.0,
+    "legs": [
+      0.0,
+      0.17,
+      0.58,
+      0.0,
+      0.92
+    ],
+    "points": 80.4,
+    "due": 0,
+    "runtime": 1.824,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0007",
+    "route": [
+      "OA0806",
+      "OA0798",
+      "OA0520",
+      "OA0310",
+      "OA0134"
+    ],
+    "total": 87,
+    "travel": 11.2,
+    "legs": [
+      0.0,
+      0.75,
+      0.97,
+      1.21,
+      0.82
+    ],
+    "points": 132.3,
+    "due": 0,
+    "runtime": 2.158,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM010",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0007",
+    "route": [
+      "OA0806",
+      "OA0520",
+      "OA0383",
+      "OA0391",
+      "OA0219"
+    ],
+    "total": 118,
+    "travel": 42.1,
+    "legs": [
+      0.0,
+      0.97,
+      2.72,
+      1.87,
+      8.48
+    ],
+    "points": 139.4,
+    "due": 0,
+    "runtime": 30.827,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0024",
+    "route": [
+      "OA0303",
+      "OA0565",
+      "OA0759"
+    ],
+    "total": 51,
+    "travel": 5.3,
+    "legs": [
+      0.7,
+      0.59,
+      0.47
+    ],
+    "points": 32.2,
+    "due": 0,
+    "runtime": 1.038,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0024",
+    "route": [
+      "OA0565",
+      "OA0621"
+    ],
+    "total": 50,
+    "travel": 19.5,
+    "legs": [
+      1.29,
+      5.21
+    ],
+    "points": 61.5,
+    "due": 0,
+    "runtime": 0.633,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0024",
+    "route": [
+      "OA0587",
+      "OA0621"
+    ],
+    "total": 48,
+    "travel": 17.6,
+    "legs": [
+      4.01,
+      1.86
+    ],
+    "points": 64.8,
+    "due": 0,
+    "runtime": 6.695,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0024",
+    "route": [
+      "OA0303",
+      "OA0565",
+      "OA0759",
+      "OA0322",
+      "OA0671"
+    ],
+    "total": 85,
+    "travel": 9.5,
+    "legs": [
+      0.7,
+      0.59,
+      0.47,
+      1.18,
+      0.22
+    ],
+    "points": 42.4,
+    "due": 0,
+    "runtime": 1.464,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0024",
+    "route": [
+      "OA0565",
+      "OA0587",
+      "OA0605",
+      "OA0621"
+    ],
+    "total": 80,
+    "travel": 19.8,
+    "legs": [
+      1.29,
+      3.35,
+      1.71,
+      0.25
+    ],
+    "points": 114.5,
+    "due": 0,
+    "runtime": 1.514,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0024",
+    "route": [
+      "OA0587",
+      "OA0605",
+      "OA0621",
+      "OA0309"
+    ],
+    "total": 86,
+    "travel": 25.2,
+    "legs": [
+      4.01,
+      1.71,
+      0.25,
+      2.42
+    ],
+    "points": 114.8,
+    "due": 0,
+    "runtime": 21.96,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0024",
+    "route": [
+      "OA0303",
+      "OA0565",
+      "OA0759",
+      "OA0322",
+      "OA0671"
+    ],
+    "total": 85,
+    "travel": 9.5,
+    "legs": [
+      0.7,
+      0.59,
+      0.47,
+      1.18,
+      0.22
+    ],
+    "points": 42.4,
+    "due": 0,
+    "runtime": 1.773,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0024",
+    "route": [
+      "OA0565",
+      "OA0619",
+      "OA0587",
+      "OA0605",
+      "OA0621"
+    ],
+    "total": 98,
+    "travel": 22.5,
+    "legs": [
+      1.29,
+      1.9,
+      2.34,
+      1.71,
+      0.25
+    ],
+    "points": 138.7,
+    "due": 0,
+    "runtime": 2.084,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM011",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0024",
+    "route": [
+      "OA0565",
+      "OA0587",
+      "OA0605",
+      "OA0621",
+      "OA0309"
+    ],
+    "total": 103,
+    "travel": 27.1,
+    "legs": [
+      1.29,
+      3.35,
+      1.71,
+      0.25,
+      2.42
+    ],
+    "points": 139.0,
+    "due": 0,
+    "runtime": 40.075,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 60,
+    "method": "Nearest",
+    "start": "OA0008",
+    "route": [
+      "OA0034",
+      "OA0417",
+      "OA0644"
+    ],
+    "total": 57,
+    "travel": 11.5,
+    "legs": [
+      1.39,
+      0.63,
+      1.81
+    ],
+    "points": 38.7,
+    "due": 0,
+    "runtime": 0.945,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 60,
+    "method": "Greedy",
+    "start": "OA0008",
+    "route": [
+      "OA0034",
+      "OA0042",
+      "OA0808"
+    ],
+    "total": 57,
+    "travel": 11.7,
+    "legs": [
+      1.39,
+      1.78,
+      0.72
+    ],
+    "points": 70.7,
+    "due": 0,
+    "runtime": 0.887,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 60,
+    "method": "Beam",
+    "start": "OA0008",
+    "route": [
+      "OA0034",
+      "OA0729"
+    ],
+    "total": 53,
+    "travel": 22.4,
+    "legs": [
+      1.39,
+      6.08
+    ],
+    "points": 56.2,
+    "due": 0,
+    "runtime": 5.173,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 90,
+    "method": "Nearest",
+    "start": "OA0008",
+    "route": [
+      "OA0034",
+      "OA0417",
+      "OA0644",
+      "OA0434"
+    ],
+    "total": 77,
+    "travel": 16.4,
+    "legs": [
+      1.39,
+      0.63,
+      1.81,
+      1.66
+    ],
+    "points": 42.7,
+    "due": 0,
+    "runtime": 1.293,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 90,
+    "method": "Greedy",
+    "start": "OA0008",
+    "route": [
+      "OA0034",
+      "OA0042",
+      "OA0808",
+      "OA0589"
+    ],
+    "total": 85,
+    "travel": 24.1,
+    "legs": [
+      1.39,
+      1.78,
+      0.72,
+      4.15
+    ],
+    "points": 94.9,
+    "due": 0,
+    "runtime": 1.322,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 90,
+    "method": "Beam",
+    "start": "OA0008",
+    "route": [
+      "OA0522",
+      "OA0197",
+      "OA0729"
+    ],
+    "total": 82,
+    "travel": 36.8,
+    "legs": [
+      6.09,
+      2.58,
+      3.6
+    ],
+    "points": 84.8,
+    "due": 0,
+    "runtime": 12.903,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 120,
+    "method": "Nearest",
+    "start": "OA0008",
+    "route": [
+      "OA0034",
+      "OA0417",
+      "OA0644",
+      "OA0434",
+      "OA0709"
+    ],
+    "total": 95,
+    "travel": 19.2,
+    "legs": [
+      1.39,
+      0.63,
+      1.81,
+      1.66,
+      0.91
+    ],
+    "points": 46.7,
+    "due": 0,
+    "runtime": 1.605,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 120,
+    "method": "Greedy",
+    "start": "OA0008",
+    "route": [
+      "OA0034",
+      "OA0042",
+      "OA0808",
+      "OA0589",
+      "OA0729"
+    ],
+    "total": 115,
+    "travel": 39.9,
+    "legs": [
+      1.39,
+      1.78,
+      0.72,
+      4.15,
+      5.25
+    ],
+    "points": 126.9,
+    "due": 0,
+    "runtime": 1.743,
+    "violations": 0
+  },
+  {
+    "bdm": "BDM012",
+    "budget": 120,
+    "method": "Beam",
+    "start": "OA0008",
+    "route": [
+      "OA0034",
+      "OA0522",
+      "OA0698",
+      "OA0197",
+      "OA0729"
+    ],
+    "total": 118,
+    "travel": 42.1,
+    "legs": [
+      1.39,
+      5.92,
+      0.96,
+      2.18,
+      3.6
+    ],
+    "points": 133.2,
+    "due": 0,
+    "runtime": 25.873,
+    "violations": 0
+  }
+]

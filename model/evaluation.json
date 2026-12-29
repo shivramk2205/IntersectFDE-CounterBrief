@@ -1,0 +1,152 @@
+{
+  "validation": {
+    "train": 920,
+    "n": 367,
+    "prevalence": 0.23705722070844687,
+    "metrics": {
+      "Decline rule": {
+        "p10": 0.2,
+        "p20": 0.3,
+        "r20": 0.06896551724137931,
+        "ap": 0.2761614764824672,
+        "auc": 0.5857348111658457,
+        "brier": 0.43869209809264303,
+        "matrix": [
+          [
+            151,
+            129
+          ],
+          [
+            32,
+            55
+          ]
+        ]
+      },
+      "Logistic": {
+        "p10": 1.0,
+        "p20": 0.95,
+        "r20": 0.21839080459770116,
+        "ap": 0.7999777617180225,
+        "auc": 0.9157224958949097,
+        "brier": 0.09944893564893563,
+        "matrix": [
+          [
+            273,
+            7
+          ],
+          [
+            47,
+            40
+          ]
+        ]
+      },
+      "XGBoost": {
+        "p10": 1.0,
+        "p20": 1.0,
+        "r20": 0.22988505747126436,
+        "ap": 0.7955416418283788,
+        "auc": 0.9082512315270936,
+        "brier": 0.10117229077502249,
+        "matrix": [
+          [
+            269,
+            11
+          ],
+          [
+            47,
+            40
+          ]
+        ]
+      }
+    }
+  },
+  "test": {
+    "train": 1287,
+    "n": 329,
+    "prevalence": 0.1519756838905775,
+    "metrics": {
+      "Decline rule": {
+        "p10": 0.6,
+        "p20": 0.35,
+        "r20": 0.14,
+        "ap": 0.23259088145896656,
+        "auc": 0.6934408602150537,
+        "brier": 0.42249240121580545,
+        "matrix": [
+          [
+            147,
+            132
+          ],
+          [
+            7,
+            43
+          ]
+        ]
+      },
+      "Logistic": {
+        "p10": 1.0,
+        "p20": 0.95,
+        "r20": 0.38,
+        "ap": 0.8168107161562588,
+        "auc": 0.9106093189964157,
+        "brier": 0.05752205452138267,
+        "matrix": [
+          [
+            274,
+            5
+          ],
+          [
+            12,
+            38
+          ]
+        ]
+      },
+      "XGBoost": {
+        "p10": 1.0,
+        "p20": 0.95,
+        "r20": 0.38,
+        "ap": 0.8205060130469354,
+        "auc": 0.9067025089605736,
+        "brier": 0.060393853610524725,
+        "matrix": [
+          [
+            272,
+            7
+          ],
+          [
+            13,
+            37
+          ]
+        ]
+      }
+    }
+  },
+  "active": false,
+  "fingerprint": "5171d1f1a819a6b12168fecbabc1de826c2baf913a1e427c7efde0decf0b6471",
+  "config": {
+    "max_depth": 2,
+    "n_estimators": 40,
+    "learning_rate": 0.07,
+    "min_child_weight": 8,
+    "random_state": 42,
+    "n_jobs": 1,
+    "tree_method": "hist",
+    "device": "cpu"
+  },
+  "schema": [
+    "Current units",
+    "Current INR",
+    "Previous units",
+    "Previous INR",
+    "Unit change",
+    "INR change",
+    "Mean units",
+    "Unit volatility",
+    "Positive frequency",
+    "Months since positive",
+    "Value per unit",
+    "Latest row present",
+    "Prior row present",
+    "Observed share"
+  ]
+}

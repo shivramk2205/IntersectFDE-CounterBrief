@@ -1,0 +1,14 @@
+services:
+  counterbrief:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - counterbrief-data:/store
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+volumes:
+  counterbrief-data:

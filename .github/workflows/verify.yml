@@ -1,0 +1,50 @@
+name: Verify CounterBrief
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clean-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      COMPOSE_PROJECT_NAME: cb${{ github.run_id }}x${{ github.run_attempt }}
+      COMPOSE_PROGRESS: plain
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check clean checkout and Compose
+        run: |
+          echo "## CounterBrief · $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          test ! -e .env && test ! -e counterbrief.sqlite && test ! -d node_modules
+          docker version
+          docker compose version
+          docker compose config --quiet
+      - name: Time docker compose up --build and test persistence
+        timeout-minutes: 15
+        run: python3 qa/compose_check.py
+      - name: Restart isolated stack for Chromium
+        run: docker compose up -d --no-build --wait --wait-timeout 90
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Browser smoke test
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node qa/smoke.cjs
+      - name: Failure diagnostics
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail=160 --no-color
+      - name: Write outcome and remove only the verification stack
+        if: always()
+        run: |
+          echo "Backend, persistence and browser job outcome · ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          docker compose down --volumes --remove-orphans
