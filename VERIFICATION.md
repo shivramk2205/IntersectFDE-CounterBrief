@@ -57,3 +57,7 @@ Playwright Chromium exercised the public URL with the journey and controls scrip
 Run `python3 -m unittest -v` for the backend checks and `python3 qa/run.py twin` with the browser prerequisites above for the interactive journey. The hosted release probe also checks the simulator before seeding its isolated database. [Desktop](screenshots/Simulator1440.png) · [Mobile](screenshots/Simulator390.png) · [Query plan](screenshots/Execution390.png)
 
 The [extended Pages deployment](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/runs/52509666328) passed the public simulator, controls and visit journeys in Chromium. Tests confirmed that changing assumptions updates the risk result, selecting an efficient point reproduces its route, accepting Auto survives a reload, and the public execution panel exposes the covering index. Local responsive runs checked the existing seven screens at six widths. The simulator was checked at 390 and 1440 pixels.
+
+## Copilot interface
+
+Run `python3 qa/run.py copilot` with the browser prerequisites above. The test switches among all four starting stops, cycles through 20 questions, checks the outlet targeted by the visit and evidence controls, verifies the four preparation sections, opens the billing comparison and checks reduced motion. It also checks six viewport widths and the default trial counts of 241, 332 and 427. The chart groups the outcomes by category rather than chronological trial order.

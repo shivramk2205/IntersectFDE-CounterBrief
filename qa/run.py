@@ -7,8 +7,8 @@ import sys
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
-for scenario in sys.argv[1:] or ["journey", "controls", "offline", "shots", "twin"]:
-    if scenario not in ["journey", "controls", "offline", "shots", "twin"]:
+for scenario in sys.argv[1:] or ["journey", "controls", "offline", "shots", "twin", "copilot"]:
+    if scenario not in ["journey", "controls", "offline", "shots", "twin", "copilot"]:
         sys.exit("Unknown scenario")
     with tempfile.TemporaryDirectory() as tmp:
         server = subprocess.Popen(

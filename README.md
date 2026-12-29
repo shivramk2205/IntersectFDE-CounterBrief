@@ -12,6 +12,8 @@
 
 [![CounterBrief Today dashboard with Prakash's four-stop Madurai route](screenshots/Today1440.png)](https://shivramk2205.github.io/IntersectFDE-CounterBrief/)
 
+**Try Counter Copilot** · On Today, choose the second stop under **Today’s route**. The highlighted marker, score explanation and conversation guide follow your selection. Explore the five questions, expand the billing comparison or open **Prep in 20s** for a numbered brief with source records. Choosing a stop leaves the saved order intact.
+
 **Inside the demo** · [Voiceover transcript](media/NARRATION.md) · [English captions](media/CounterBrief.srt)
 
 Trace a billing puzzle at **0:30**, compare plans in the Day simulator at **1:41**, pin the branch at **2:29** and confirm its identity at **3:10**. The Friday callback appears at **4:12**. Intelligence Lab opens at **4:25**. The recording uses an AI-generated narrator.
@@ -42,7 +44,7 @@ Open **Beat Planner → Day simulator** with Prakash M and the initial 90-minute
 | Pareto frontier | Pick a dot to compare minutes and priority among sampled routes. Preview the selected strategy and stop cap before accepting. |
 | Execution intelligence | Inspect SQLite’s query plan, returned rows, route timings and distance-cache counts in **Under the hood**. |
 
-On a fresh Madurai workspace, Beam wins with **108.6 points in 77 minutes**. With up to 40% travel delay, up to six extra minutes per visit and 10% owner unavailability, **573 of 1,000 simulations** finish within budget. The 90th percentile is 96 minutes. The three-stop alternative scores 82.9 points in 57 minutes with a 71-minute 90th percentile. These figures describe adjustable assumptions. They have not been calibrated against field delays.
+On a fresh Madurai workspace, Beam wins with **108.6 points in 77 minutes**. With up to 40% travel delay, up to six extra minutes per visit and 10% owner unavailability, **573 of 1,000 simulations** finish within budget. The 90th percentile is 96 minutes. The three-stop alternative scores 82.9 points in 57 minutes with a 71-minute 90th percentile. The trial grid groups one mark per simulation by outcome. Green means every owner was met within budget, violet means the route finished on time with a missed owner, and orange means overtime. These figures describe adjustable assumptions. They have not been calibrated against field delays.
 
 Across 12 clean territories at 90 minutes, Auto chose Greedy six times and Beam six times. It collected **1,312.0 priority points** versus 1,293.8 for Greedy alone. This is a comparison of the defined objective, with additional computation for Auto. It gives no estimate of sales uplift. [Methods and limitations](docs/ENGINEERING.md#day-simulator)
 

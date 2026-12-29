@@ -164,6 +164,8 @@ function close() {
 async function navigate(name) {
   close();
   S.twin = null;
+  S.focusStop = null;
+  S.question = 0;
   S.page = name;
   S.zoom = 1;
   window.scrollTo(0, 0);
@@ -284,6 +286,37 @@ async function act(a, k) {
   const d = S.preview || S.data,
     c = d.cfg;
   switch (a) {
+    case "question": {
+      const selected = S.data.route.includes(S.focusStop)
+        ? S.focusStop
+        : S.data.route[0];
+      const prompts = S.data.area[selected].brief.prompts;
+      S.question = +k;
+      $(".opener p").textContent = "“" + prompts[S.question] + "”";
+      document
+        .querySelectorAll(".questionNav [aria-pressed]")
+        .forEach((el, i) =>
+          el.setAttribute("aria-pressed", String(i === S.question)),
+        );
+      const next = $(".questionNav .link");
+      next.dataset.k = (S.question + 1) % prompts.length;
+      next.innerHTML =
+        icon("arrow-right") +
+        (S.question === prompts.length - 1
+          ? "First question"
+          : "Next question");
+      return;
+    }
+    case "focusStop":
+      S.question = 0;
+      S.focusStop = k;
+      render();
+      if (innerWidth < 960) $(".signal").scrollIntoView({ block: "start" });
+      else
+        document
+          .querySelector(".focusRow[aria-pressed=true]")
+          ?.focus({ preventScroll: true });
+      return;
     case "openTwin": {
       const values = $("#controls")
         ? Object.fromEntries(new FormData($("#controls")))
@@ -291,7 +324,8 @@ async function act(a, k) {
       const weights = { ...c.weights };
       for (const key of Object.keys(weights))
         if ("w_" + key in values) weights[key] = +values["w_" + key];
-      const cfg = { ...c, ...values, weights };
+      const cfg =
+        S.page === "Today" ? { ...S.data.cfg } : { ...c, ...values, weights };
       delete cfg.instruction;
       await runTwin(cfg);
       close();

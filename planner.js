@@ -1,3 +1,4 @@
+import { filament, spark } from "./visuals.js";
 import {
   points,
   S,
@@ -28,24 +29,32 @@ export function taskCard(t) {
 }
 export function today() {
   const d = S.data,
-    k = d.route[0],
+    k = d.route.includes(S.focusStop) ? S.focusStop : d.route[0],
     o = d.area[k],
     hour = +d.now.slice(11, 13),
     list = tasks(d).filter((t) => !t.done && t.due <= d.today);
   const completed = Object.values(d.area).filter((o) => o.completed).length;
+  const focused = d.route.indexOf(k);
+  const question = S.question || 0;
   const n = d.route.length + completed;
+  const summary = (symbol, name, value) =>
+    `<div class="dayMetric"><i>${icon(symbol, 19)}</i>${metric(name, value)}</div>`;
+
   return (
     top(
       `Good ${hour < 12 ? "morning" : hour < 17 ? "afternoon" : "evening"}, ${h(d.bdms[d.bdm][0].split(" ")[0])}.`,
       `${d.bdms[d.bdm][1]} · ${Object.keys(d.area).length} outlets · ${day(d.today, true)}`,
       btn("nav", "Build my beat", "Beat", "outline", "route"),
     ) +
-    `<div class="stats">${metric("Planned stops", d.route.length)}${metric("Visited today", completed)}${metric("Follow-ups due", list.length)}${metric("Time available", d.cfg.budget + " min")}<progress max="${n || 1}" value="${completed}" aria-label="Route progress"></progress></div>
- <div class="columns daily"><div class="stack"><section class="card feature">${label("Your next best visit", "navigation")}
+    `<div class="stats dayMetrics">${summary("route", "Planned stops", d.route.length)}${summary("store", "Visited today", completed)}${summary("list-checks", "Follow-ups due", list.length)}${summary("navigation", "Time available", d.cfg.budget + " min")}<progress max="${n || 1}" value="${completed}" aria-label="Route progress"></progress></div>
+ <div class="columns daily"><div class="stack"><section class="card feature signal">
+ <div class="copilotTitle">${spark} Counter Copilot <span>${h(o?.brief.mode || "Local rules")}</span></div>
  ${
    o
-     ? `<h2>${h(o.name)}</h2><p>${k} · ${o.kind} · ${d.legs[0]} km · ${d.cfg.service} min visit</p><div class="callout">${reason(o)}${openTasks(o).length ? "<br>Open · " + h(openTasks(o)[0].action) : ""}</div>
- ${comparison(o)}<div class="actions">${btn("visit", "Start visit", k, "primary", "arrow-right")}${btn("why", "Why this stop?", k, "outline")}${btn("brief", "View brief", k, "link")}</div>`
+     ? `<div class="signalTop"><div><small>${focused === 0 ? "Next visit" : "Selected visit"} · ${String(focused + 1).padStart(2, "0")} / ${String(d.route.length).padStart(2, "0")}</small>
+ <h2>${h(o.name)}</h2><p>${k} · ${h(o.kind)}</p><div class="leg">${icon("navigation", 15)} ${d.legs[focused]} km <em></em>${d.cfg.service} min visit</div></div>${filament()}</div>
+ <div class="signalNote"><div><strong>Why this stop</strong>${btn("why", "See score", k, "link", "arrow-right")}</div><p>${reason(o)}${openTasks(o).length ? "<br>" + h(openTasks(o)[0].action) : ""}</p></div>
+ <div class="actions">${btn("visit", "Start visit", k, "primary", "arrow-right")}${btn("prep", "Prep in 20s", k, "outline", "book-open")}${btn("brief", "View brief", k, "link")}</div>`
      : empty(
          "Ready for a new beat",
          d.conflict
@@ -54,8 +63,16 @@ export function today() {
          btn("nav", "Edit beat", "Beat", "primary"),
        )
  }</section>
+ ${
+   o
+     ? `<section class="card opener"><div class="row">${label("Conversation starter", "book-open")}${btn("prep", o.brief.refs.length + " sources", k, "link", "file-text")}</div><p aria-live="polite">“${h(o.brief.prompts[question])}”</p>
+<div class="questionNav"><div>${o.brief.prompts.map((_, i) => `<button data-a="question" data-k="${i}" aria-label="Question ${i + 1}" aria-pressed="${question === i}"><i></i></button>`).join("")}</div>
+${btn("question", question === o.brief.prompts.length - 1 ? "First question" : "Next question", (question + 1) % o.brief.prompts.length, "link", "arrow-right")}</div>
+<details><summary>Compare June and July</summary>${comparison(o)}</details></section>`
+     : ""
+ }
  <section class="card"><div class="row"><h2>Needs attention</h2>${btn("nav", "All tasks", "Tasks", "link")}</div>${list.slice(0, 3).map(taskCard).join("") || empty("All caught up", "No overdue or due commitments today.")}</section></div>
- <div class="stack"><section class="card"><div class="row"><h2>Today’s route</h2>${btn("nav", "Edit beat", "Beat", "link", "route")}</div><p>${d.total} min estimated · ${d.travel} min travel · outward only</p>${map(d)}${d.route.map((k, i) => `<div class="compact"><span class="num">${i + 1}</span>${btn("brief", h(d.area[k].name), k, "name")}<small>${d.legs[i]} km</small></div>`).join("")}</section></div></div>
+ <div class="stack"><section class="card dayRoute"><div class="row"><h2>Today’s route</h2>${btn("nav", "Edit beat", "Beat", "link", "route")}</div><p>${d.total} min estimated · ${d.travel} min travel · outward only</p>${map(d)}<div class="stopHeader">Choose a stop for Copilot</div>${d.route.map((k, i) => `<button class="focusRow" data-a="focusStop" data-k="${k}" aria-pressed="${i === focused}"><span class="num">${i + 1}</span><strong>${h(d.area[k].name)}</strong><small>${d.legs[i]} km</small>${icon("arrow-right", 15)}</button>`).join("")}<div class="simEntry">${btn("openTwin", "Stress-test route", "", "soft", "flask-conical")}</div></section></div></div>
  <div class="actions card quick">${btn("nav", "Find an outlet", "Outlets", "plain", "search")}${btn("unplanned", "Record unplanned visit", "", "plain", "plus")}${btn("capture", "Capture a follow-up", "", "plain", "list-checks")}</div>`
   );
 }

@@ -54,3 +54,7 @@ After the initial take-home, I asked Codex to extend the released app with five 
 Codex implemented the three-solver comparison, the read-only route scenario, seeded Monte Carlo trials, a sampled Pareto frontier and the indexed SQLite comparison. It wrote the tests and browser controls, recorded the updated workflow with Playwright and updated the documentation. Sound generated the additional narration in the same synthetic voice. The simulator uses local mathematics and the original data. Its uncertainty inputs are explicit assumptions, with no learned probability model.
 
 One review caught a misleading recommendation. The initial interface called the highest-scoring route inside the 90th-percentile budget “safer” even if a reviewer had already picked a shorter route that also met the budget. The action now offers a higher score in that case. Automated checks also compare every displayed frontier choice with a fresh planner preview, verify no simulation writes into visit history, and exercise both zero disruption and complete owner unavailability.
+
+## Interface design pass
+
+Codex authored the animated SVG filament, route selection, question navigation, numbered preparation guide, strategy cards and trial visualization. The filament and background lines are decorative. The map markers come from outlet coordinates. Trial marks aggregate the simulator results into three mutually exclusive outcomes. The public Copilot continues to use local rules and outlet-specific evidence. No new model was trained for the redesign.
