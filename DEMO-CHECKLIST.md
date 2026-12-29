@@ -32,5 +32,5 @@ The owner requested five units and asked for a better margin. I promised to chec
 - If the beat differs, check date, profile, weights, origin, pending previews and visits already recorded today. Select **Restore previous beat** for an unaccepted scenario. A previous save is persistent. Avoid repeating it.
 - For a clean retake, stop the old stack with Ctrl+C and use a new project name, for example `docker compose -p cb-take-two up --build`. Use a fresh browser profile to isolate IndexedDB. Never remove the existing volume. For a local Python rehearsal, set COUNTERBRIEF_DB to a fresh, writable filename before launching.
 - If the network drops, keep the form open. Check the pending indicator before retrying. After reconnect, inspect Follow-ups for a single record. A device queue is not proof of sync.
-- If the app cannot load, use the [silent rehearsal](media/CounterBrief.mp4) as a clearly identified backup and narrate it. No live provider, GPS permission or map server is needed.
+- If the app cannot load, use the [narrated walkthrough](media/CounterBrief.mp4) as a clearly identified backup. No live provider, GPS permission or map server is needed.
 - For a separate adaptive demo after the take, start another stop, confirm its code, choose **Owner unavailable**, review and save. Check the updated budget. Do not mix these records into a fresh take.

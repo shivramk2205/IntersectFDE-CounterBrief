@@ -1,25 +1,46 @@
-# AI usage and review
+# How AI helped build CounterBrief
 
-OpenAI Codex (GPT-6) read the supplied instructions, source files and existing application, proposed the implementation choices, authored the code and documentation, and ran the checks below. No additional coding model was used.
+I used **OpenAI Codex (GPT-6)** throughout development, **OpenAI Sound** for the demo voice and **Whisper tiny.en** for a transcription check. Codex wrote substantial parts of the implementation, tests and documentation. The most useful check on its work was a question anyone can answer with the supplied spreadsheet.
 
-- Python, SQLite and shell checks profiled raw counts, normalized keys and dates, compared the original CSVs byte for byte, and exercised persistence and route constraints.
-- Scikit-learn and XGBoost trained the logistic and tree experiments locally on CPU. A second training run produced byte-identical artifacts. The application reads predictions from the exported snapshot rather than running training at startup.
-- The initial in-app browser test covered the original MVP. Playwright Chromium later exercised the redesigned app, including the entire mobile flow, manager views, task changes, offline retry and responsive screenshots. Codex reviewed images and corrected observed issues. Rollup checked the ES module build. Prettier and Ruff formatted source.
-- The optional OpenAI-compatible adapter was tested with simulated responses and an unavailable provider. No funded model endpoint was called. Local prep, exact-key retrieval, note parsing and planning are deterministic. Configured generation can reorder only a validated list of prepared questions.
+## Where did sixteen shops go?
 
-## Observed mistakes and fixes
+The first AI-assisted analysis counted **51** Madurai outlets. The dashboard showed **67**. The original search ignored case and assumed everyone wrote the town name in full.
 
-1. The original MVP returned an empty HTTP response for its first Madurai plan. A direct handler call showed IndexError from reading a second field on a one-field fallback for missing billing. Membership checks preserved absent months. During the scoring redesign a separate TypeError exposed a missing denominator when the prior row was absent. The normalized loss now defaults to zero without a comparison. Sparse billing tests and all-territory runs exercise both cases.
-2. The first redesigned mobile screenshot showed the Outlets tab highlighted over the old Beat page. A toast read “points is not defined”. I imported the shared scoring helper, then reran navigation with a directory-specific selector. The same review caught benchmark labels breaking into individual letters. I fixed table sizing and checked the new screenshots.
-3. The first browser journey stalled in the reschedule sheet. No task request reached the server. An input named id shadowed form.id. Using getAttribute('id') fixed form dispatch, including the source-row form. The rerun completed rescheduling, completion, reopening and reload.
-4. The supplied analysis flagged an earlier 51-record Madurai count. I reproduced that result with case normalization only, then verified the 16 Mdu records bring the territory to 67. The snapshot regression test checks both counts. The initial assumption that casing was the only issue would have hidden 16 candidate counters and their tasks. Grouping the raw Town values exposed the separate abbreviation. catalog.town maps Mdu before matching the territory. Evidence.test_snapshot in test_app.py checks the literal and normalized populations.
+Grouping the original `Town` values in [outlets.csv](data/outlets.csv) after trimming spaces and lowercasing exposed the discrepancy.
 
-5. The original quantity extractor recognized “5 units” but missed the requested rehearsal wording “five units”. Reviewing the digit-only pattern exposed the gap. I added number words through twelve and verified the exact supplied sentence with Evidence.test_spoken_quantity and the real browser rehearsal.
+| Raw spelling after case folding | Outlets |
+| --- | ---: |
+| madurai | 51 |
+| mdu | 16 |
+| **Prakash’s territory** | **67** |
 
-## Design and release decisions
+The route planner could have produced a perfectly feasible route while overlooking almost a quarter of the territory. A promise due at one of those shops would never have entered the candidate list.
 
-Codex helped turn the time budget into insertion, nearest-neighbour and beam-search implementations. The clean solver benchmark compares all three on the same inputs. Codex also wrote the point-in-time features, evaluation gate, native contribution export, responsive ES module views, Compose setup, GitHub workflow and Playwright rehearsal. The MP4 is a recording of the application running against a temporary database. FFmpeg converts browser video to H.264. There is no generated narration.
+The fix lives in [catalog.town](catalog.py). It resolves known aliases before matching a town to a BDM. The original rows stay intact so a reviewer can trace the result. [Evidence.test_snapshot](test_app.py) independently checks the literal count of 51 and the normalized total of 67.
 
-## Scope of verification
+To reproduce the check inside the running container, run `docker compose exec counterbrief python3 -m unittest test_app.Evidence.test_snapshot`.
 
-Review was performed by the coding assistant and automated checks. Shivram specified the business workflow, reviewed the architecture choice and confirmed redistribution rights. Independent human acceptance testing, a hardware phone test and live LLM inference are not claimed. Docker is checked separately on the hosted runner. See VERIFICATION.md for the feature matrix and remaining limitations.
+## What I asked each tool to do
+
+| Tool | Work delegated | How the result was checked |
+| --- | --- | --- |
+| Codex · data and architecture | Inspect the four CSVs, design a local Python and SQLite application, separate imported history from new visits and link follow-ups to their source visit. | Compare raw counts, test shared coordinates, retry a save and restart the service. |
+| Codex · planning | Implement nearest neighbour, greedy insertion and beam search. Show the cost of pinning a stop before changing the plan. | Run all three methods across 12 territories and three budgets. Check every run for time violations and inspect the actual stop changes. |
+| Codex · modelling | Write chronological billing features, logistic and XGBoost training code, evaluation and feature contributions. | Reproduce the exported predictions. Keep risk out of ranking after XGBoost missed the June validation threshold. |
+| Codex · interface and debugging | Build the mobile and desktop views, evidence drawers, five questions, draft extraction and offline submission queue. | Run Playwright journeys against disposable databases, inspect screenshots and check that reconnecting saves just once. |
+| Codex · delivery | Write the Docker configuration, GitHub Actions checks, documentation, demo automation and narration script. | Launch on a clean Ubuntu runner, check HTTP responses and restart persistence. Compare the walkthrough with the supplied rows. |
+| OpenAI Sound · narration | Read a timed English script using a synthetic catalog voice. | Align the voice track with the recorded screens and check duration, audio levels and playback decoding. The narrator is synthetic. |
+
+I used faster-whisper locally to compare the rendered sections with the script. Its transcript flagged a possible repetition of “five units” in the note scene. I edited the phrase and checked the revised transcript for a single request and the Friday callback. Speech recognition can mishear names, so the captions use the scripted names and outlet codes.
+
+Python, SQLite, scikit-learn, XGBoost, Playwright and FFmpeg performed the data processing, fitting, testing and media work. The screen recording shows the actual application on a temporary database.
+
+## A second mistake found during rehearsal
+
+The note extractor understood “5 units” but missed “five units” in the actual demo sentence. The original pattern accepted digits only. [copilot.draft](copilot.py) now handles number words through twelve. [Evidence.test_spoken_quantity](test_app.py) checks the sentence, and the browser rehearsal checks that the review screen shows five units. The rep still confirms the draft.
+
+## What runs when a reviewer opens the app?
+
+The default walkthrough needs no AI account or API key. Local code retrieves evidence by outlet ID, builds questions from templates and extracts a draft from a short English note. An optional OpenAI-compatible provider can reorder approved questions. Tests simulated valid responses, unavailable service and invalid evidence. No live provider call was verified. The machine learning experiment uses exported predictions.
+
+Shivram specified the field workflow, supplied the demo scenario and confirmed redistribution rights. Codex and automated checks performed the technical verification described here. Independent human acceptance testing and physical phone testing remain open. See the [feature matrix](VERIFICATION.md) for scope.

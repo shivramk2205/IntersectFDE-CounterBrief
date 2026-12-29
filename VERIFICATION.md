@@ -17,7 +17,7 @@ Reviewed 29 December 2026 on macOS arm64. Tests ran on temporary SQLite files. N
 | Insights and Lab | Implemented and verified | Aggregates, SVG, HTML tables | Territory and layer filters, raw source, benchmark rerun and infeasibility simulation | Demo views accessible without role enforcement |
 | Offline capture | Partially implemented | IndexedDB, UUID and reconnect handling | Playwright switched network off before Save, then on, verified one visit after reload | Confirmed submissions only. No installable shell or offline cold start |
 | Compose delivery | See [live verification](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) | Python slim image, named volume and health check | Clean runner times Compose and checks a restart | Docker CLI unavailable on local Mac |
-| QR, GPS proof, voice, dark mode, payments and admin access control | Not implemented | None | No claims made | Outside this demo |
+| QR, GPS proof, in-app voice capture, dark mode, payments and admin access control | Not implemented | None | No claims made | Outside this demo |
 
 ## Recorded checks
 

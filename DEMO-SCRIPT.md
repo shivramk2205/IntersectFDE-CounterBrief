@@ -1,6 +1,6 @@
 # CounterBrief · five-minute voice script
 
-Use the desktop layout and the [rehearsal checklist](DEMO-CHECKLIST.md). Speak only the blockquotes. The action lines are cues. The [silent recording](media/CounterBrief.mp4) follows this sequence. Use a clean demonstration database.
+Use the desktop layout and the [rehearsal checklist](DEMO-CHECKLIST.md). Speak only the blockquotes. The action lines are cues. The [recorded demo](media/CounterBrief.mp4) follows this sequence with a separate [synthetic narration transcript](media/NARRATION.md). This version is for a personal presentation. Use a clean demonstration database.
 
 ## 00:00–00:25 · Today
 

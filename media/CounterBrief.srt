@@ -1,0 +1,354 @@
+1
+00:00:00,400 --> 00:00:03,894
+Imagine you have ninety minutes,
+sixty-seven shops,
+
+2
+00:00:03,894 --> 00:00:07,800
+and a promise to call one owner back.
+Where do you start?
+
+3
+00:00:08,200 --> 00:00:12,267
+This is CounterBrief, built by
+Shivram Krishnamoorthy at PSG.
+
+4
+00:00:12,267 --> 00:00:15,600
+Let's follow Prakash through
+a morning in Madurai.
+
+5
+00:00:16,000 --> 00:00:19,025
+Watch how one billing
+record changes his route,
+
+6
+00:00:19,025 --> 00:00:21,600
+his conversation, and what he does next.
+
+7
+00:00:22,000 --> 00:00:25,954
+Under Outlets, he searches
+for OA0812, the Meenakshi
+
+8
+00:00:25,954 --> 00:00:29,300
+Traders branch.
+Let's open its billing rows.
+
+9
+00:00:30,400 --> 00:00:33,466
+Here's the puzzle.
+The branch sold more units
+
+10
+00:00:33,466 --> 00:00:36,600
+in July, but the total
+billed value went down.
+
+11
+00:00:37,000 --> 00:00:43,400
+Look at June. Thirty-five
+units, worth ₹45,15,000.
+
+12
+00:00:44,000 --> 00:00:49,500
+In July, forty-eight units,
+worth ₹45,12,000.
+
+13
+00:00:50,000 --> 00:00:53,925
+That's thirteen more units
+and three thousand rupees less.
+
+14
+00:00:53,925 --> 00:00:56,632
+So Prakash can ask, did customers switch
+
+15
+00:00:56,632 --> 00:00:59,000
+models, or did the discount change?
+
+16
+00:01:00,400 --> 00:01:04,077
+Now, how does he decide
+which shops deserve a visit?
+
+17
+00:01:04,077 --> 00:01:07,400
+Open Beat, and give
+the planner ninety minutes.
+
+18
+00:01:08,000 --> 00:01:12,573
+It tries each shop at different
+points along the route. Each time,
+
+19
+00:01:12,573 --> 00:01:17,700
+it picks the insertion that adds the most
+priority for every extra minute.
+
+20
+00:01:18,200 --> 00:01:21,203
+Open Why this stop,
+and the score breaks down.
+
+21
+00:01:21,203 --> 00:01:23,488
+A promise that's due gets priority.
+
+22
+00:01:23,488 --> 00:01:27,600
+An old visit report carries less
+weight than a confirmed visit.
+
+23
+00:01:28,000 --> 00:01:31,024
+The four stops take eighty
+minutes, including about
+
+24
+00:01:31,024 --> 00:01:33,930
+twenty minutes of travel.
+That's an estimate from
+
+25
+00:01:33,930 --> 00:01:37,132
+straight-line distances.
+Live traffic was deliberately
+
+26
+00:01:37,132 --> 00:01:39,800
+left out because the data
+doesn't support it.
+
+27
+00:01:41,600 --> 00:01:44,846
+But Prakash knows something
+the planner doesn't.
+
+28
+00:01:44,846 --> 00:01:48,700
+The branch owner can meet him today.
+Let's pin that shop.
+
+29
+00:01:49,600 --> 00:01:53,429
+Watch the comparison.
+Meenakshi Traders comes in,
+Ganesh Cellpoint
+
+30
+00:01:53,429 --> 00:01:57,200
+drops out, and the trip grows from
+eighty to eighty-five minutes.
+
+31
+00:01:58,000 --> 00:02:05,900
+The score falls from 107.1 to 96.9.
+Those are priority points, not rupees.
+
+32
+00:02:06,400 --> 00:02:10,767
+That's why the preview matters.
+Prakash can see exactly what he's
+
+33
+00:02:10,767 --> 00:02:15,000
+giving up, then accept the change
+while the owner is available.
+
+34
+00:02:16,500 --> 00:02:19,923
+Back at the branch,
+the brief turns the billing change
+
+35
+00:02:19,923 --> 00:02:23,600
+into a question. The rep can
+check the evidence behind it.
+
+36
+00:02:24,000 --> 00:02:26,860
+Now start a visit. See those two choices?
+
+37
+00:02:26,860 --> 00:02:30,000
+Both shops have exactly
+the same coordinates.
+
+38
+00:02:30,500 --> 00:02:33,082
+Even a perfect GPS reading couldn't tell
+
+39
+00:02:33,082 --> 00:02:35,663
+us which counter Prakash is standing at.
+
+40
+00:02:35,663 --> 00:02:39,600
+A wrong guess would put today's
+promise on the wrong account.
+
+41
+00:02:40,000 --> 00:02:44,229
+CounterBrief keeps each shop's
+history under its own outlet code.
+
+42
+00:02:44,229 --> 00:02:46,442
+Prakash checks the branch details,
+
+43
+00:02:46,442 --> 00:02:49,500
+then confirms the code
+ending in eight one two.
+
+44
+00:02:51,500 --> 00:02:53,762
+Five questions guide the conversation.
+
+45
+00:02:53,762 --> 00:02:56,500
+Prakash wants to understand
+demand and margin.
+
+46
+00:02:57,000 --> 00:03:01,500
+Listen to how little he needs
+to type when the conversation ends.
+
+47
+00:03:02,500 --> 00:03:07,400
+The owner requested five units
+and asked for a better margin.
+
+48
+00:03:08,800 --> 00:03:13,100
+I promised to check with
+the distributor and call him on Friday.
+
+49
+00:03:14,000 --> 00:03:19,000
+The local parser picks out five
+units and drafts a follow-up.
+
+50
+00:03:19,300 --> 00:03:22,245
+Prakash checks the wording, the person
+
+51
+00:03:22,245 --> 00:03:25,500
+responsible, and the date before he saves.
+
+52
+00:03:26,300 --> 00:03:29,113
+The plan now adjusts to the time left.
+
+53
+00:03:29,113 --> 00:03:32,000
+And here's Friday's call in Follow-ups.
+
+54
+00:03:32,500 --> 00:03:36,593
+Open the original visit and you
+can see why that call matters.
+
+55
+00:03:36,593 --> 00:03:39,300
+The promise stays attached to the branch.
+
+56
+00:03:40,400 --> 00:03:45,059
+How do we know the planner helps?
+In the Intelligence Lab, compare
+
+57
+00:03:45,059 --> 00:03:50,000
+the same ninety minutes in Madurai.
+The nearest route fits five stops.
+
+58
+00:03:50,400 --> 00:03:53,118
+Greedy fits four,
+but captures more priority.
+
+59
+00:03:53,118 --> 00:03:55,050
+Beam search keeps several routes
+
+60
+00:03:55,050 --> 00:03:56,620
+open and edges ahead here.
+
+61
+00:03:56,620 --> 00:03:59,700
+Across all twelve territories,
+greedy wins overall.
+
+62
+00:04:00,400 --> 00:04:05,088
+There's another useful result.
+On July data, both logistic regression
+
+63
+00:04:05,088 --> 00:04:09,300
+and XGBoost found nineteen billing
+lapses in their top twenty.
+
+64
+00:04:09,700 --> 00:04:13,536
+The more complex model missed
+its earlier validation target.
+
+65
+00:04:13,536 --> 00:04:17,500
+So the live planner still uses
+rules that Prakash can inspect.
+
+66
+00:04:18,300 --> 00:04:21,888
+In Insights, a manager can see
+coverage and outstanding commitments.
+
+67
+00:04:21,888 --> 00:04:23,945
+But even a simple count needs checking.
+
+68
+00:04:23,945 --> 00:04:26,900
+An early AI analysis found
+only fifty-one Madurai shops.
+
+69
+00:04:27,200 --> 00:04:29,749
+Grouping the raw town names revealed
+
+70
+00:04:29,749 --> 00:04:32,581
+sixteen more under the abbreviation Mdu.
+
+71
+00:04:32,581 --> 00:04:36,900
+A regression test now protects
+the full count of sixty-seven.
+
+72
+00:04:42,300 --> 00:04:46,288
+That's CounterBrief. One billing
+clue becomes a better question,
+
+73
+00:04:46,288 --> 00:04:50,400
+a deliberate change of route,
+and a promise someone can follow up.
+
+74
+00:04:50,900 --> 00:04:54,900
+To try it, run docker compose up --build.
+
+75
+00:04:54,900 --> 00:04:58,900
+Open localhost:8000. No API key required.

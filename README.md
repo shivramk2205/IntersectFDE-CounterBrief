@@ -2,11 +2,15 @@
 
 **Every visit has a purpose.** CounterBrief helps a field sales manager choose which outlets fit the day, prepare a question from billing evidence and turn a counter conversation into a dated commitment.
 
-[![Verify CounterBrief](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) · [Watch the five-minute MP4](https://raw.githubusercontent.com/shivramk2205/IntersectFDE-CounterBrief/main/media/CounterBrief.mp4) · [Download the recording](media/CounterBrief.mp4) · [Demo script](DEMO-SCRIPT.md)
+[![Verify CounterBrief](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) · [Watch the narrated five-minute demo](https://raw.githubusercontent.com/shivramk2205/IntersectFDE-CounterBrief/main/media/CounterBrief.mp4) · [Download the recording](media/CounterBrief.mp4) · [Demo script](DEMO-SCRIPT.md)
 
 With Docker and Compose v2 running, execute **`docker compose up --build`** from the repository root. Open **[localhost:8000](http://localhost:8000)**.
 
 [![CounterBrief Today dashboard with Prakash's four-stop Madurai route](screenshots/Today1440.png)](media/CounterBrief.mp4)
+
+**Inside the demo** · [Voiceover transcript](media/NARRATION.md) · [English captions](media/CounterBrief.srt)
+
+Follow one branch from a billing puzzle at **0:30** to a route trade-off at **1:48**, a shared GPS location at **2:29** and a Friday callback at **3:31**. At **3:44**, compare three planners and see why the predictive model stayed out of the live score. The screen recording uses an AI-generated narrator.
 
 ## Quick start
 
