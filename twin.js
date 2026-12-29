@@ -1,3 +1,4 @@
+import { trialPlot } from "./visuals.js";
 import { S, h, btn, top, label, post } from "./ui.js";
 
 const fmt = (n) => Number(n.toFixed(1));
@@ -46,7 +47,7 @@ export function workspace() {
  </section>
  <section class="card" id="riskCard">${label("Monte Carlo · 1,000 trials", "flask-conical")}<h2>${r.method} · ${r.route.length} ${r.route.length === 1 ? "stop" : "stops"} · ${r.total} min</h2>
  <div class="prob"><strong>${r.ontime}%</strong> finish on time</div>
- <progress max="100" value="${r.ontime}" aria-label="On-time percentage"></progress>
+ ${trialPlot(r, t.trials)}
  <div class="twinStats">${stats("Planned buffer", buffer + "m", "before delays")}${stats("90th percentile", r.p90 + "m", r.buffer ? "needs " + r.buffer + "m more" : "within budget")}${stats("Every owner", r.success + "%", "met within time")}${stats("Expected visits", r.contacts, "owners met in time")}</div>
  <p>${safe ? (safe === r ? "Highest sampled frontier score within budget at the 90th percentile." : `The highest frontier score within the 90th-percentile budget is ${safe.points} pts in ${safe.total} minutes.`) : "No frontier choice fits the budget at the 90th percentile."}</p>
  <div class="actions">${btn("useTwin", "Preview this route", "", "primary", "route")}${safe && safe !== r ? btn("pickTwin", r.buffer ? "Show safer route" : "Show higher score", pick, "outline") : ""}</div>

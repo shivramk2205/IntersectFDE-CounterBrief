@@ -19,6 +19,7 @@ import {
   post,
   toast,
 } from "./ui.js";
+import { spark } from "./visuals.js";
 import { taskCard } from "./planner.js";
 export function visitHistory(v) {
   return `<section class="task"><strong>#${v.id} · ${h(v.outcome)}</strong><p>${h(v.note)}</p>
@@ -64,7 +65,7 @@ export function brief(k, why = false) {
     `${label(o.kind)}<h1>${h(o.name)}</h1><p>${k} · ${h(o.town.toUpperCase())} · ${o.status}</p>
  <div class="actions">${chip(k)}${Object.keys(o.bills).length ? btn("billingRows", "Billing rows", k, "chip", "file-text") : ""}<span>${h(o.owner || "Owner unknown")}</span>${o.phone ? `<a href="tel:+91${o.phone}">${icon("phone")} Call</a>` : ""}</div>
  ${o.candidates.length ? '<div class="warn">Possible shared location or related record. Confirm the code before recording.</div>' : ""}
- <div class="callout"><div class="row"><strong>Counter Copilot</strong><small>${h(e.mode)}</small></div><p>${h(e.change)}</p><strong>${h(e.prompts[0])}</strong><div class="actions">${btn("prep", "Prep me in 20 seconds", k, "outline", "book-open")}</div></div>
+ <div class="callout copilotBox"><div class="row"><strong>${spark} Counter Copilot</strong><small>${h(e.mode)}</small></div><p>${h(e.change)}</p><strong>${h(e.prompts[0])}</strong><div class="actions">${btn("prep", "Prep me in 20 seconds", k, "outline", "book-open")}</div></div>
  <details ${why ? "open" : ""}><summary>Why this stop? · ${points(o)} points</summary>${breakdown(o, k, d)}</details>
  <h2>Open commitments</h2>${
    openTasks(o)
@@ -91,7 +92,7 @@ export async function prep(k) {
   if (S.preview) S.preview.area[k].brief = e;
   modal(
     "Prep me in 20 seconds",
-    `${label(e.mode)}<h1>${h(o.name)}</h1>
+    `<header class="prepHead"><div class="copilotTitle">${spark} Counter Copilot</div><h1>${h(o.name)}</h1><small>${h(k)} · ${h(e.mode)}</small></header>
  ${[
    ["What changed?", e.change],
    [
@@ -110,9 +111,12 @@ export async function prep(k) {
        .join(" / ") || "Agree an owner and date before leaving.",
    ],
  ]
-   .map(([t, v]) => `<h3>${t}</h3><p>${h(v)}</p>`)
+   .map(
+     ([t, v], i) =>
+       `<section class="prepStep"><b>0${i + 1}</b><div><h3>${t}</h3><p>${h(v)}</p></div></section>`,
+   )
    .join("")}
- <details><summary>Evidence sources</summary><div class="actions">${e.refs.map((id) => chip(id)).join("")}</div></details>
+ <details open><summary>Evidence sources · ${e.refs.length}</summary><div class="actions">${e.refs.map((id) => chip(id)).join("")}</div></details>
  <div class="foot">${btn("visit", "Start visit", k, "primary")}${btn("brief", "Full brief", k, "outline")}</div>`,
   );
 }

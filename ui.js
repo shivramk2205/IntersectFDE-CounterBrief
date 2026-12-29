@@ -1,3 +1,4 @@
+import { contours } from "./visuals.js";
 import { icons } from "./icons.js";
 export const $ = (s) => document.querySelector(s);
 export const S = {
@@ -113,14 +114,19 @@ export function map(d, all = false) {
         })
         .join("");
   const seen = {};
-  return `<div class="map"><div class="row"><strong>${icon("map-pin", 16)} ${all ? "Outlet locations" : h(d.bdms[d.bdm][1])}</strong><div>${btn("zoom", "−", "-", "zoom")}${btn("zoom", "+", "+", "zoom")}</div></div><svg class="geo" viewBox="0 0 500 260" role="group" aria-label="Geographic coordinates, north up">${other}
+  return `<div class="map">${contours()}<div class="row"><strong>${icon("map-pin", 16)} ${all ? "Outlet locations" : h(d.bdms[d.bdm][1])}</strong><div>${btn("zoom", "−", "-", "zoom")}${btn("zoom", "+", "+", "zoom")}</div></div><svg class="geo" viewBox="0 0 500 260" role="group" aria-label="Geographic coordinates, north up">${other}
  ${all ? "" : `<polyline points="${path}" stroke="white" stroke-width="10" fill="none"/><polyline class="draw" points="${path}" stroke="#078477" stroke-linejoin="round" stroke-width="5" fill="none"/>`}
  ${keys
    .map((k, i) => {
      const [x, y] = loc[i],
        n = seen[x + "," + y] || 0;
      seen[x + "," + y] = n + 1;
-     return `<g role="button" tabindex="0" aria-label="${h(area[k].name)} ${k}" data-a="${all ? "source" : "brief"}" data-k="${k}" transform="translate(${x + n * (all ? 8 : 32)},${y})"><title>${h(area[k].name)} · ${k}</title><circle r="${all ? 5 : 16}" fill="${all ? (openTasks(area[k]).length ? "#c05a19" : "#087f73") : i ? "#087f73" : "#102a43"}" stroke="white" stroke-width="${all ? 1 : 3}"/>${all ? "" : `<text y="5" text-anchor="middle" fill="white" font-size="14" font-weight="700">${i || "S"}</text>`}</g>`;
+     const highlight =
+       !all &&
+       S.page === "Today" &&
+       i > 0 &&
+       k === (d.route.includes(S.focusStop) ? S.focusStop : d.route[0]);
+     return `<g role="button" tabindex="0" aria-label="${h(area[k].name)} ${k}" data-a="${all ? "source" : "brief"}" data-k="${k}" transform="translate(${x + n * (all ? 8 : 32)},${y})"><title>${h(area[k].name)} · ${k}</title>${highlight ? '<circle r="24" fill="#846bed35" stroke="#7960d1" stroke-width="1.4"/>' : ""}<circle r="${all ? 5 : 16}" fill="${all ? (openTasks(area[k]).length ? "#c05a19" : "#087f73") : highlight ? "#5646bb" : i ? "#087f73" : "#102a43"}" stroke="white" stroke-width="${all ? 1 : 3}"/>${all ? "" : `<text y="5" text-anchor="middle" fill="white" font-size="14" font-weight="700">${i || "S"}</text>`}</g>`;
    })
    .join("")}</svg>
  <small>↑ N · Straight lines · ${all ? keys.length + " mapped" : "S = start"} · ${Math.round(S.zoom * 100)}%</small></div>`;

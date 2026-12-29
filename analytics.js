@@ -40,6 +40,7 @@ export function lab() {
       sum("violations"),
     ];
   });
+  const maxPoints = Math.max(...current.map((r) => r.points), 1);
   const headers = [
     "Method",
     "Points",
@@ -58,7 +59,7 @@ export function lab() {
     ) +
     `<section class="card block">${label("01 / Route strategies", "route")}<div class="row"><h2>${S.data.bdms[S.bdm][1]} · ${q} minutes</h2><form class="actions" id="labform"><input aria-label="Benchmark minutes" type="number" min="1" max="1440" name="budget" value="${q}" required><button class="primary">Rerun</button></form></div>
  <p>Same eligible outlets, default territory origin, 15 min visits and 20 km/h. Uses current weights and excludes today’s completed outlets. No pins, no return.</p>
- ${current.map((r) => `<div class="score row"><strong>${r.method}</strong><progress max="${Math.max(1, ...current.map((x) => x.points))}" value="${r.points}"></progress><b>${r.points} pts</b></div>`).join("")}
+ <div class="labRace">${current.map((r) => `<div class="racer ${r.points === maxPoints ? "leader" : ""}"><div class="row"><strong>${r.method}</strong>${r.points === maxPoints ? "<small>Top score</small>" : ""}</div><div class="raceValue">${r.points} <small>pts</small></div><progress max="${maxPoints}" value="${r.points}" aria-label="${r.method} priority"></progress><small>${r.route.length} stops · ${r.total} min · ${r.travel} min travel</small></div>`).join("")}</div>
  ${table(
    headers,
    current.map((r) => [
