@@ -1,12 +1,16 @@
 # CounterBrief
 
+## [Open CounterBrief live →](https://shivramk2205.github.io/IntersectFDE-CounterBrief/)
+
+**No installation or sign-in.** Start with Prakash M in Madurai, open **Outlets** and search **OA0812**. The first visit downloads the browser runtime and sample data.
+
 **Every visit has a purpose.** CounterBrief helps a field sales manager choose which outlets fit the day, prepare a question from billing evidence and turn a counter conversation into a dated commitment.
 
 [![Verify CounterBrief](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) · [Watch the narrated five-minute demo](https://raw.githubusercontent.com/shivramk2205/IntersectFDE-CounterBrief/main/media/CounterBrief.mp4) · [Download the recording](media/CounterBrief.mp4) · [Demo script](DEMO-SCRIPT.md)
 
-With Docker and Compose v2 running, execute **`docker compose up --build`** from the repository root. Open **[localhost:8000](http://localhost:8000)**.
+[Launch the app](https://shivramk2205.github.io/IntersectFDE-CounterBrief/) · [Try the guided walkthrough](#try-the-workflow) · [Run locally with Docker](#quick-start)
 
-[![CounterBrief Today dashboard with Prakash's four-stop Madurai route](screenshots/Today1440.png)](media/CounterBrief.mp4)
+[![CounterBrief Today dashboard with Prakash's four-stop Madurai route](screenshots/Today1440.png)](https://shivramk2205.github.io/IntersectFDE-CounterBrief/)
 
 **Inside the demo** · [Voiceover transcript](media/NARRATION.md) · [English captions](media/CounterBrief.srt)
 
@@ -14,11 +18,15 @@ Follow one branch from a billing puzzle at **0:30** to a route trade-off at **1:
 
 ## Quick start
 
+**[Use the live demo](https://shivramk2205.github.io/IntersectFDE-CounterBrief/)** in a modern browser with JavaScript, WebAssembly and browser storage enabled. Your visits, plans and follow-ups survive refreshes in that browser profile. They do not sync across devices. Use sample notes only. A separate private window starts a fresh workspace.
+
+**Run locally with Docker** if you want the HTTP server, a persistent SQLite volume or optional provider configuration. From the repository root with Docker Compose v2 running, execute
+
 ```sh
 docker compose up --build
 ```
 
-The first run may pull the pinned Python image. The container serves the included ES modules, initializes SQLite, imports the four supplied CSVs and loads the precomputed model outputs. No host Python, Node, API key, model training, environment file or separate frontend process is needed. Check [health](http://localhost:8000/health). Ctrl+C stops the service. The named volume keeps visits and tasks for the next run.
+Open [localhost:8000](http://localhost:8000). The first run may pull the pinned Python image. The container serves the included ES modules, initializes SQLite, imports the four supplied CSVs and loads the precomputed model outputs. No host Python, Node, API key, model training, environment file or separate frontend process is needed. Check [health](http://localhost:8000/health). Ctrl+C stops the service. The named volume keeps visits and tasks for the next run.
 
 ## Try the workflow
 
@@ -95,6 +103,10 @@ The target is no positive billed INR recorded next month for an outlet positive 
 Local tools retrieve exact rows, parse bounded planning requests, prepare checklist questions and draft commitments. An optional provider can reorder approved questions. The validator rejects unsupported IDs, added prose and incomplete permutations. No model can save a visit or task. The default experience is deterministic and key-free. [AI usage and corrections](AI-USAGE.md)
 
 ## Testing and deployment
+
+GitHub Pages serves the browser edition from the [gh-pages branch](https://github.com/shivramk2205/IntersectFDE-CounterBrief/tree/gh-pages). A Web Worker runs the same Python API functions, routing algorithms and SQLite schema through Pyodide. The browser uses the supplied CSVs, model exports and local Copilot rules. Only the user-created tables are saved to browser storage. Clearing site data removes that profile’s changes.
+
+To rebuild the static files, run `python3 pages/build.py _site` from the project root. The builder verifies the pinned runtime files and packages only the application and demo data. Publish the contents of `_site` at the root of `gh-pages` after testing. Updating `main` alone does not replace the deployed build.
 
 [GitHub Actions](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) checks the actual Compose startup, API, database restart and browser flow. See the run for the tested SHA and timings. [Verification matrix](VERIFICATION.md) distinguishes local checks from hosted verification. The optional local fallback is `python3 run.py` with Python 3.11+.
 

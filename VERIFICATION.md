@@ -40,3 +40,9 @@ Reviewed 29 December 2026 on macOS arm64. Tests ran on temporary SQLite files. N
 The SHA-256 input fingerprint uses the original CSV bytes. The repository excludes CSVs from line-ending conversion. During the release audit all four copies matched the supplied files, and a fresh benchmark run matched all 108 stored results after removing variable runtime fields. With the training environment installed, `python qa/verify_model.py` reloads the fitted booster, compares all 292 exported probabilities and recomputes the July XGBoost average precision, ROC-AUC, Brier score and confusion matrix.
 
 The reviewer command is exercised by [.github/workflows/verify.yml](.github/workflows/verify.yml) before any development setup. It uses a unique project and volume on Ubuntu, reports the commit and time to usable HTTP responses, runs the container's tests, saves twice with one request key, restarts and proves that one record survived. Only then does it install browser test tooling. Timings are environment-specific and no cold-cache assumption is made.
+
+## Live browser edition
+
+[Open the public demo](https://shivramk2205.github.io/IntersectFDE-CounterBrief/) · [Pages deployment](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/runs/52485422209)
+
+Playwright Chromium exercised the public URL with the journey and controls scripts and a longer wait allowance for network loading. The fresh browser opened Today with BDM002, 67 outlets and four planned stops. The journey checked billing, pinning, branch confirmation, capture, task operations, reload, owner unavailable, replanning, Lab, Insights and switching profiles. The controls suite covered search, filters, simulation, chart interaction and manual commitment creation. The browser edition uses local storage for changes. These checks provide no assurance of cross-device sync or multi-user access control.

@@ -35,6 +35,8 @@ I used faster-whisper locally to compare the rendered sections with the script. 
 
 Python, SQLite, scikit-learn, XGBoost, Playwright and FFmpeg performed the data processing, fitting, testing and media work. The screen recording shows the actual application on a temporary database.
 
+Codex also packaged the existing Python functions for GitHub Pages using Pyodide, added browser-local persistence and ran Playwright against the hosted demo. No API key or external language model is used by the browser edition.
+
 ## A second mistake found during rehearsal
 
 The note extractor understood “5 units” but missed “five units” in the actual demo sentence. The original pattern accepted digits only. [copilot.draft](copilot.py) now handles number words through twelve. [Evidence.test_spoken_quantity](test_app.py) checks the sentence, and the browser rehearsal checks that the review screen shows five units. The rep still confirms the draft.
