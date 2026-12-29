@@ -18,15 +18,16 @@ The owner requested five units and asked for a better margin. I promised to chec
 |---|---|
 | 00:00 | Today. Thangam Telecom is first. |
 | 00:25 | Billing rows. +13 units and −₹3,000. V00674 appears in the branch history as a reported complaint. |
-| 01:00 | Beat Planner. OA0728 → OA0215 → OA0673 → OA0772. 80 minutes and 107.1 points. |
-| 01:41 | Day simulator. Beam scores 108.6 in 77 min. Default simulated on-time rate 57.3%. Select 57 min, inspect the 33-minute buffer and SQL index, then Back to beat. |
-| 02:26 | Pin OA0812. The fourth stop changes, adding 4.2 travel minutes and reducing priority by 10.2. Accept at 85 minutes. |
-| 03:01 | Branch brief → Prep → Start visit. Both OA0169 and OA0812 share 9.886453, 78.094188. Confirm OA0812. |
-| 03:36 | First answer “Check demand and margin”. Paste the note. Review five requested units, margin, action, Prakash M and next Friday. For the recorded date of 29 December 2026 that is 1 January 2027. |
-| 04:07 | Save. The recording goes directly to the pinned branch, so 53 minutes remain after its estimated travel and reported service. Follow-ups → Visit #1. |
-| 04:26 | Intelligence Lab. Madurai scores 71.4, 107.1 and 108.6. July n=329. Both learned models have 95% precision at 20. Risk stays out of ranking. |
-| 05:01 | Insights. 820 outlets, 5,904 legacy reports, one app visit and one open task. |
-| 05:21 | Today. Explain payments exclusion and the startup command. |
+| 01:00 | Select Sri Krishna Electronics · OA0215. Next question → Compare June and July → sources. Verify 34 then 12 units. |
+| 01:30 | Beat Planner. OA0728 → OA0215 → OA0673 → OA0772. 80 minutes and 107.1 points. |
+| 02:11 | Day simulator. Beam scores 108.6 in 77 min. Default simulated on-time rate 57.3%. No disruption → 100%. Reset assumptions → 57.3%. Select 57 min, inspect the 33-minute buffer and SQL index, then Back to beat. |
+| 03:15 | Pin OA0812. The fourth stop changes, adding 4.2 travel minutes and reducing priority by 10.2. Accept at 85 minutes. |
+| 03:50 | Branch brief → Prep → Start visit. Both OA0169 and OA0812 share 9.886453, 78.094188. Confirm OA0812. |
+| 04:25 | First answer “Check demand and margin”. Paste the note. Review five requested units, margin, action, Prakash M and next Friday. For the recorded date of 29 December 2026 that is 1 January 2027. |
+| 04:56 | Save. The recording goes directly to the pinned branch, so 53 minutes remain after its estimated travel and reported service. Follow-ups → Visit #1. |
+| 05:15 | Intelligence Lab. Madurai scores 71.4, 107.1 and 108.6. July n=329. Both learned models have 95% precision at 20. Risk stays out of ranking. |
+| 05:50 | Insights. 820 outlets, 5,904 legacy reports, one app visit and one open task. |
+| 06:10 | Today. Explain payments exclusion and the startup command. |
 
 ## Recovery without losing records
 

@@ -25,6 +25,10 @@ const assert = require("node:assert/strict");
       await p.locator(s).first().click();
       await p.waitForFunction(() => !document.body.hasAttribute("aria-busy"));
     };
+    assert.equal(
+      await p.locator(".budgetDial").getAttribute("aria-label"),
+      "80 minutes planned of 90",
+    );
     const buttons = await p.locator(".focusRow").count();
     assert.equal(buttons, 4);
     for (let i = 0; i < buttons; i++) {
@@ -54,6 +58,12 @@ const assert = require("node:assert/strict");
       assert.equal(questions.size, 5);
       await click(".opener summary");
       await p.waitForSelector(".opener .billing");
+      if (k === "OA0215") {
+        assert.match(
+          await p.innerText(".opener .billing"),
+          /34 units[\s\S]*12 units/,
+        );
+      }
       await click(".signal [data-a=prep]");
       assert((await p.innerText(".prepHead")).includes(k));
       assert.equal(await p.locator(".prepStep").count(), 4);

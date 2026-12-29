@@ -21,7 +21,8 @@ Reviewed 29 December 2026 on macOS arm64. Tests ran on temporary SQLite files. N
 | Pareto frontier | Implemented | Non-dominated time and priority pairs | Dominance tests, route reproduction, interactive selection and reload | Covers sampled routes only |
 | Execution intelligence | Implemented | SQLite covering index, query plan and cache counters | Checked 820 source rows and 67 equivalent results, live index plan | Single-run timings vary |
 | Compose delivery | See [live verification](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) | Python slim image, named volume and health check | Clean runner times Compose and checks a restart | Docker CLI unavailable on local Mac |
-| QR, GPS proof, in-app voice capture, dark mode, payments and admin access control | Not implemented | None | No claims made | Outside this demo |
+| Dark field workspace | Implemented | CSS, SVG, JavaScript | Six viewport widths, desktop and mobile screenshots, route time dial, monthly values and Copilot | Single dark theme. Charts use the supplied data snapshot. |
+| QR, GPS proof, in-app voice capture, theme switching, payments and admin access control | Not implemented | None | No claims made | Outside this demo |
 
 ## Recorded checks
 
@@ -61,3 +62,11 @@ The [extended Pages deployment](https://github.com/shivramk2205/IntersectFDE-Cou
 ## Copilot interface
 
 Run `python3 qa/run.py copilot` with the browser prerequisites above. The test switches among all four starting stops, cycles through 20 questions, checks the outlet targeted by the visit and evidence controls, verifies the four preparation sections, opens the billing comparison and checks reduced motion. It also checks six viewport widths and the default trial counts of 241, 332 and 427. The chart groups the outcomes by category rather than chronological trial order.
+
+## Dark workspace and video
+
+The [dark workspace deployment](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/runs/52515902473) passed the mobile smoke and Copilot scenarios against the public URL. The local browser suite exercised 360, 390, 430, 768, 1280 and 1440 pixel widths. The recording uses a separate 1920 × 1080 Chromium session with the local server and temporary SQLite storage. Its sidebar chapter guide is added in post-production.
+
+For a new silent capture, run the app against a fresh demo database and run `URL=http://localhost:8000 node qa/rehearse.cjs` with the Playwright setup above. The script writes `tour.webm` in the working directory. Set `QUICK=1` to check the interactions without waiting for the narration or saving video.
+
+The [chapter player](https://shivramk2205.github.io/IntersectFDE-CounterBrief/demo.html) is built separately from the in-browser app. The app does not download the video on startup. To test playback, run `URL=https://shivramk2205.github.io/IntersectFDE-CounterBrief/ node qa/player.cjs`. The test uses a browser with H.264 support and checks the chapter count, caption count, duration and playback after seeking at desktop and phone widths. A local static host must support HTTP byte ranges for seeking.

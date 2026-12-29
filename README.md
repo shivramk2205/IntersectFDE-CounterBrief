@@ -6,7 +6,7 @@
 
 **Every visit has a purpose.** CounterBrief helps a field sales manager choose which outlets fit the day, prepare a question from billing evidence and turn a counter conversation into a dated commitment.
 
-[![Verify CounterBrief](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) · [Watch the narrated demo · 5:41](https://raw.githubusercontent.com/shivramk2205/IntersectFDE-CounterBrief/main/media/CounterBrief.mp4) · [Download the recording](media/CounterBrief.mp4) · [Demo script](DEMO-SCRIPT.md)
+[![Verify CounterBrief](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) · [Watch the narrated demo · 6:30](https://shivramk2205.github.io/IntersectFDE-CounterBrief/demo.html) · [Download the recording](media/CounterBrief.mp4) · [Demo script](DEMO-SCRIPT.md)
 
 [Launch the app](https://shivramk2205.github.io/IntersectFDE-CounterBrief/) · [Try the guided walkthrough](#try-the-workflow) · [Run locally with Docker](#quick-start)
 
@@ -16,7 +16,20 @@
 
 **Inside the demo** · [Voiceover transcript](media/NARRATION.md) · [English captions](media/CounterBrief.srt)
 
-Trace a billing puzzle at **0:30**, compare plans in the Day simulator at **1:41**, pin the branch at **2:29** and confirm its identity at **3:10**. The Friday callback appears at **4:12**. Intelligence Lab opens at **4:25**. The recording uses an AI-generated narrator.
+The **6:30** walkthrough follows Prakash from one billing discrepancy to a saved callback. The MP4 includes 12 chapters, an AI-generated English voice and selectable captions.
+
+| Time | What to watch |
+| --- | --- |
+| 0:30 | Trace the branch’s June and July billing rows. |
+| 1:00 | Select a new stop in Counter Copilot and inspect the sources behind its question. |
+| 1:30 | Build a 90-minute beat and inspect the priority score. |
+| 2:11 | Compare three planners, stress-test 1,000 mornings, then remove disruptions. |
+| 2:41 | Trade points for time on the Pareto frontier and inspect indexed SQL and distance reuse. |
+| 3:18 | Pin OA0812 and compare the revised route. |
+| 3:59 | Distinguish two counters at the same coordinates. |
+| 4:21 | Turn a rough note into a reviewed commitment and replan the remaining day. |
+| 5:01 | Trace the Friday callback to its visit, then compare routes and predictive models in Intelligence Lab. |
+| 5:48 | Inspect coverage and the Madurai town alias in Insights. |
 
 ## Quick start
 
@@ -126,7 +139,7 @@ Local tools retrieve exact rows, parse bounded planning requests, prepare checkl
 
 GitHub Pages serves the browser edition from the [gh-pages branch](https://github.com/shivramk2205/IntersectFDE-CounterBrief/tree/gh-pages). A Web Worker runs the same Python API functions, routing algorithms and SQLite schema through Pyodide. The browser uses the supplied CSVs, model exports and local Copilot rules. Only the user-created tables are saved to browser storage. Clearing site data removes that profile’s changes.
 
-To rebuild the static files, run `python3 pages/build.py _site` from the project root. The builder verifies the pinned runtime files and packages only the application and demo data. Publish the contents of `_site` at the root of `gh-pages` after testing. Updating `main` alone does not replace the deployed build.
+To rebuild the static files, run `python3 pages/build.py _site` from the project root. The builder verifies the pinned runtime files and packages the application, demo data and separate video player. Publish the contents of `_site` at the root of `gh-pages` after testing. Updating `main` alone does not replace the deployed build.
 
 [GitHub Actions](https://github.com/shivramk2205/IntersectFDE-CounterBrief/actions/workflows/verify.yml) checks the actual Compose startup, API, database restart and browser flow. See the run for the tested SHA and timings. [Verification matrix](VERIFICATION.md) distinguishes local checks from hosted verification. The optional local fallback is `python3 run.py` with Python 3.11+.
 

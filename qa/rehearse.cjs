@@ -22,7 +22,12 @@ const quick = !!process.env.QUICK;
   const at = async (s) => {
     if (!quick)
       await wait(
-        Math.max(0, start + (s + (s >= 102 ? 41 : 0)) * 1000 - Date.now()),
+        Math.max(
+          0,
+          start +
+            (s + (s >= 62 ? 30 : 0) + (s >= 102 ? 60 : 0)) * 1000 -
+            Date.now(),
+        ),
       );
     console.log(s, Math.round((Date.now() - start) / 1000));
   };
@@ -101,6 +106,30 @@ const quick = !!process.env.QUICK;
     await at(57);
     await dialog("close");
     await nav("Today");
+    const cue = async (t) => {
+      if (!quick) await wait(Math.max(0, start + t * 1000 - Date.now()));
+    };
+    await cue(60);
+    await move(".signalTop");
+    await cue(64);
+    await click(".focusRow[data-k=OA0215]");
+    assert.equal(
+      await loc(".signal [data-a=visit]").getAttribute("data-k"),
+      "OA0215",
+    );
+    await cue(69);
+    await click(".questionNav .link");
+    await cue(73);
+    await click(".opener summary");
+    await move(".opener .billing");
+    assert.match(await text(".opener .billing"), /34 units[\s\S]*12 units/);
+    await cue(79);
+    await click(".opener [data-a=prep]");
+    await cue(83);
+    await move(".prepStep:nth-of-type(3)");
+    await cue(88);
+    await dialog("close");
+    await page.evaluate(() => window.scrollTo(0, 0));
     await at(62);
     await click(".head [data-k=Beat]");
     await at(68);
@@ -115,26 +144,42 @@ const quick = !!process.env.QUICK;
     await dialog("close");
     await at(96);
     await move("article:nth-of-type(2) .name");
-    const twinAt = async (t) => {
-      if (!quick) await wait(Math.max(0, start + t * 1000 - Date.now()));
-    };
-    await twinAt(101);
+    await cue(131);
     await click("[data-a=openTwin]");
     await page.waitForSelector(".twin");
     assert((await text(".prob")).includes("57.3%"));
-    await twinAt(108);
+    assert.deepEqual(await page.locator(".trials strong").allTextContents(), [
+      "241",
+      "332",
+      "427",
+    ]);
+    await cue(136);
     await move(".runner .won");
-    await twinAt(115);
-    await move(".prob");
-    await twinAt(122);
+    await cue(142);
+    await move(".trials");
+    await cue(150);
+    await move(".trials strong");
+    await cue(155);
+    await click("[data-a=clearTwin]");
+    assert((await text(".prob")).includes("100%"));
+    await cue(159);
+    await click("[data-a=defaultTwin]");
+    assert((await text(".prob")).includes("57.3%"));
+    await cue(163);
     await move(".pareto");
-    await twinAt(127);
+    await cue(168);
     await click(".routeChoices button:nth-last-child(2)");
-    await twinAt(131);
+    const timing = await text(".twinStats");
+    assert(timing.includes("33m") && timing.includes("71m"));
+    await cue(173);
+    await move(".twinStats");
+    await cue(177);
+    await move(".twinStop");
+    await cue(181);
     await move("#execution");
-    await twinAt(136);
+    await cue(186);
     await move("#execution code");
-    await twinAt(140);
+    await cue(190);
     await click("[data-a=backTwin]");
     await at(102);
     await search();
@@ -191,6 +236,8 @@ const quick = !!process.env.QUICK;
     await at(224);
     await nav("Lab");
     await page.waitForSelector("#labform");
+    await at(228);
+    await move(".labRace .leader");
     await at(232);
     await move("#page table");
     await at(239);

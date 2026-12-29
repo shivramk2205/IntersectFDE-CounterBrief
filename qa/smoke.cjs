@@ -9,8 +9,14 @@ const assert = require("node:assert/strict");
     await p.goto(process.env.URL || "http://127.0.0.1:8000");
     await p.waitForSelector(".feature");
     assert((await p.innerText("#page")).includes("67 outlets"));
+    assert.match(
+      await p.locator(".budgetDial").getAttribute("aria-label"),
+      /^\d+ minutes planned of \d+$/,
+    );
     await p.click("#dock [data-k=Outlets]");
     await p.fill("#query", "OA0812");
+    const trend = p.locator("#results .unitTrend span");
+    assert.deepEqual((await trend.allTextContents()).slice(-2), ["35", "48"]);
     await p.click("#results [data-a=brief]");
     await p.click("dialog [data-a=billingRows]");
     await p.waitForSelector("dialog table");

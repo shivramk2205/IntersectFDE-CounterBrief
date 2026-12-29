@@ -81,12 +81,12 @@ function shell() {
     );
   $("#rail").innerHTML =
     logo +
-    "<small>Every visit has a purpose.</small><nav>" +
+    "<nav><div class=navGroup>Workspace</div>" +
     entries
       .slice(0, 5)
       .map((k) => item(k))
       .join("") +
-    "<hr>" +
+    "<div class=navGroup>Tools</div>" +
     entries
       .slice(5)
       .map((k) => item(k))
@@ -97,6 +97,7 @@ function shell() {
       "layers",
     ) +
     "<small>Billing through July 2026</small></div>";
+  $("#rail .active")?.setAttribute("aria-current", "page");
   $("#dock").innerHTML =
     entries
       .slice(0, 4)

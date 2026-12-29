@@ -185,6 +185,10 @@ export function insights() {
     count((o) => o.bills[m]?.[1] > 0),
     data.reduce((a, o) => a + (o.bills[m]?.[1] || 0), 0),
   ]);
+  const peak = Math.max(1, ...months.map((row) => row[1]));
+  const chart = months.map(([month, n]) =>
+    `<div><strong>${n}</strong><i style="height:${n * 68 / peak}px"></i><small>${month}</small></div>`,
+  ).join("");
   return (
     top(
       "Territory insights",
@@ -212,7 +216,7 @@ export function insights() {
     )
       .map((k) => chip(k))
       .join("")}</div></details></section>
- <section class="card"><h2>Billing trend · 2026</h2>${table(
+ <section class="card"><h2>Billing trend · 2026</h2><p>Outlets with positive billing</p><div class="monthChart" aria-hidden="true">${chart}</div>${table(
    ["Month", "Positive outlets", "Billed INR"],
    months.map(([m, n, v]) => [
      m,

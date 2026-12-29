@@ -33,7 +33,7 @@ To reproduce the check inside the running container, run `docker compose exec co
 
 I used faster-whisper locally to compare the rendered sections with the script. Its transcript flagged a possible repetition of “five units” in the note scene. I edited the phrase and checked the revised transcript for a single request and the Friday callback. Speech recognition can mishear names, so the captions use the scripted names and outlet codes.
 
-Python, SQLite, scikit-learn, XGBoost, Playwright and FFmpeg performed the data processing, fitting, testing and media work. The screen recording shows the actual application on a temporary database.
+Python, SQLite, scikit-learn, XGBoost, Playwright and FFmpeg performed the data processing, fitting, testing and media work. The screen recording shows the actual application on a temporary database. For the dark interface revision, Codex changed the navigation, route and billing graphics, and Playwright camera cues. I chose the dark command-center direction. The edit reuses earlier Sound narration where the workflow is unchanged and adds three new voice segments covering Copilot, simulated outcomes and the route trade-off. FFmpeg adds a chapter guide in the sidebar, embedded chapters and English captions. The guide appears only in the video.
 
 Codex also packaged the existing Python functions for GitHub Pages using Pyodide, added browser-local persistence and ran Playwright against the hosted demo. No API key or external language model is used by the browser edition.
 
